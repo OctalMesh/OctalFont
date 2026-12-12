@@ -61,12 +61,16 @@ def import_svgs(ufo: ufoLib2.Font, cfg: FontConfig, svg_dir: Path) -> list[str]:
         name = svg.stem
         info = glyph_info(name)
 
-        if info.unicode is None and info.category is None and name != ".notdef":
+        custom = cfg.codepoints.get(name)
+
+        if custom is None and info.unicode is None and info.category is None and name != ".notdef":
             warnings.append(f"{svg.name}: unknown glyph name '{name}' (kept unencoded)")
 
         g = ufo.newGlyph(name)
 
-        if info.unicode is not None:
+        if custom is not None:
+            g.unicodes = custom
+        elif info.unicode is not None:
             g.unicodes = [info.unicode]
 
         rec = RecordingPen()

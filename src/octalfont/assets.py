@@ -139,7 +139,7 @@ def frame_for(cfg: FontConfig, t: Target, advance: float, ink) -> tuple[float, f
         return x0, y0, size, size, ""
 
     xmin, ymin, xmax, ymax = ink
-    eps = 0.5
+    eps = size / t.size if t.format == "png" else 0.5  # ignore overflow below one pixel
 
     if t.frame == "artboard":
         left, bottom = min(x0, xmin), min(y0, ymin)
@@ -148,6 +148,7 @@ def frame_for(cfg: FontConfig, t: Target, advance: float, ink) -> tuple[float, f
     if xmin >= x0 - eps and ymin >= y0 - eps and xmax <= x0 + size + eps and ymax <= y0 + size + eps:
         return x0, y0, size, size, ""
 
+    # Does not fit: first borrow the padding, then zoom out if still too big
     new = max(size, xmax - xmin, ymax - ymin)
     x0, y0 = x0 - (new - size) / 2, y0 - (new - size) / 2
     x0 = min(max(x0, xmax - new), xmin)

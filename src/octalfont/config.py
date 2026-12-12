@@ -122,6 +122,7 @@ class FontConfig:
     features_file: str = "features.fea"
     npm: dict[str, Any] = field(default_factory=dict)  # optional overrides for `octalfont npm`
     assets: dict[str, Any] = field(default_factory=dict)  # output sets for `octalfont assets`
+    codepoints: dict[str, list[int]] = field(default_factory=dict)  # custom glyphs: name -> code points
 
     @property
     def copyright(self) -> str:
@@ -175,6 +176,26 @@ def _require(data: dict, key: str) -> Any:
     return data[key]
 
 
+def _codepoints(raw: dict) -> dict[str, list[int]]:
+    out, seen = {}, {}
+
+    for name, value in raw.items():
+        values = value if isinstance(value, list) else [value]
+
+        for cp in values:
+            if not isinstance(cp, int) or not 0 <= cp <= 0x10FFFF:
+                raise ConfigError(f"font.yaml: codepoints.{name}: expected a number such as 0xE000")
+
+            if cp in seen:
+                raise ConfigError(f"font.yaml: codepoints: U+{cp:04X} is used by both {seen[cp]} and {name}")
+
+            seen[cp] = name
+
+        out[name] = values
+
+    return out
+
+
 def load_config(path: str | Path) -> FontConfig:
     """Load and validate ``font.yaml``. ``path`` may be the file or the repo root."""
 
@@ -220,6 +241,7 @@ def load_config(path: str | Path) -> FontConfig:
         features_file=data.get("features", "features.fea"),
         npm=data.get("npm", {}) or {},
         assets=data.get("assets", {}) or {},
+        codepoints=_codepoints(data.get("codepoints") or {}),
     )
 
     problems = validate_family_name(cfg.family, [m.style for m in cfg.masters])
