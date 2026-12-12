@@ -12,7 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 from .composites import CompositeConfig, build_composites, write_anchors
 from .config import OFL_LICENSE, OFL_URL, FontConfig, Master
 from .glyphnames import glyph_info, glyphset_unicodes
-from .svg import draw_svg
+from .svg import draw_svg, svg_height
 
 
 def _set_info(ufo: ufoLib2.Font, cfg: FontConfig, master: Master) -> None:
@@ -55,7 +55,6 @@ def import_svgs(ufo: ufoLib2.Font, cfg: FontConfig, svg_dir: Path) -> list[str]:
     """Import every ``*.svg`` under ``svg_dir`` (file stem = GF nice glyph name)."""
 
     s, sp = cfg.metrics.cap_height / cfg.svg.artboard, cfg.spacing
-    to_font = Transform(s, 0, 0, -s, 0, cfg.metrics.cap_height)  # y=0 -> cap height
     warnings: list[str] = []
 
     for svg in sorted(svg_dir.rglob("*.svg")):
@@ -71,6 +70,8 @@ def import_svgs(ufo: ufoLib2.Font, cfg: FontConfig, svg_dir: Path) -> list[str]:
             g.unicodes = [info.unicode]
 
         rec = RecordingPen()
+        baseline = cfg.svg.baseline(name, svg_height(svg, cfg.svg.artboard))
+        to_font = Transform(s, 0, 0, -s, 0, baseline * s)  # SVG baseline -> y=0
         vb_w = draw_svg(svg, rec, to_font)
         body = vb_w * s
 

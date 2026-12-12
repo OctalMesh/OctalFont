@@ -162,6 +162,7 @@ pytest                                           # the tool's tests
 | `octalfont build`       | sources + gftools builder + `meta` table; fonts land in `fonts/`      |
 | `octalfont package`     | `Family-vX.YYY.zip` in the root, ready for release                    |
 | `octalfont npm`         | self-hostable npm package (WOFF2 + CSS) from the built fonts          |
+| `octalfont assets`      | SVG/PNG sets described under `assets:` in `font.yaml`                 |
 | `octalfont release ...` | changesets, versioning and release gates                              |
 
 Details, options and troubleshooting: [Build Guide](docs/technical/build.md) and
