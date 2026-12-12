@@ -150,6 +150,17 @@ def _normalise(rec: RecordingPen) -> RecordingPen:
     return fixed
 
 
+def svg_height(path: Path, default: float) -> float:
+    """viewBox (or ``height``) of an SVG file."""
+    root = ElementTree.parse(path).getroot()
+    vb = (root.get("viewBox") or "").split()
+
+    if len(vb) == 4:
+        return float(vb[3])
+
+    return float(str(root.get("height", default)).rstrip("px"))
+
+
 def draw_svg(path: Path, pen, transform: Transform) -> float:
     """Draw every filled shape of ``path`` into ``pen``.
 

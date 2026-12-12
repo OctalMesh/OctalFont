@@ -128,6 +128,22 @@ def cmd_package(args) -> int:
     return 0
 
 
+def cmd_assets(args) -> int:
+    from .assets import build_assets
+
+    for name, rep in build_assets(_cfg(args), args.targets or None).items():
+        print(f"{name}: {rep['files']} file(s)")
+
+        for key, label in (("shifted", "moved into the padding"), ("scaled", "scaled down to fit")):
+            if rep[key]:
+                print(f"  {label} ({len(rep[key])}): {' '.join(rep[key])}")
+
+        if rep["empty"]:
+            print(f"  skipped, no outline: {' '.join(rep['empty'])}")
+
+    return 0
+
+
 def cmd_npm(args) -> int:
     from .web import build_package
 
@@ -169,6 +185,10 @@ def main(argv: list[str] | None = None) -> int:
 
     nm.add_argument("--out", default="dist/npm", help="output directory (default: dist/npm)")
     nm.set_defaults(fn=cmd_npm)
+    a = sub.add_parser("assets", help="render the output sets configured in font.yaml (SVG, PNG)")
+
+    a.add_argument("targets", nargs="*", help="target names (default: all)")
+    a.set_defaults(fn=cmd_assets)
     release.register(sub)
 
     args = p.parse_args(argv)

@@ -143,3 +143,45 @@ glyphs:
 - [Axes](../technical/axes.md)
 - [Building the Fonts](../technical/build.md)
 - [Configuration](../technical/configuration.md)
+
+## Assets
+
+`octalfont assets [target ...]` renders the glyphs, composites included, into
+the sets described under `assets:`. It needs `pip install 'octalfont[assets]'`.
+
+```yaml
+assets:
+  telegram:                     # any name; add as many targets as you need
+    format: png                 # png | svg
+    out: assets/telegram-emoji
+    size: 100                   # png: canvas side, px
+    padding: 0.2                # air per side, fraction of the artboard
+    frame: fixed                # fixed: common baseline | artboard: grow to fit the ink
+    color: "#000000"            # png ink
+    antialias: false            # png
+    theme: {}                   # svg: {light: "#000", dark: "#fff"}
+    style: ""                   # svg: raw CSS instead of `theme`
+    keep_empty: false           # also write glyphs without outlines
+    include: ["*"]              # names, globs or Unicode categories (Lu, Ll, Nd)
+    exclude: [.notdef]
+```
+
+Files are grouped into `uppercase/`, `lowercase/` and so on, so `A` and `a` do
+not collide on case-insensitive disks. A manifest in each output directory
+lets the next run delete its own stale files; hand-made files are left alone.
+
+In a `fixed` frame a glyph that does not fit is first moved into the padding and
+only scaled down if it is larger than the whole canvas. Both cases are listed.
+
+## Tall artboards
+
+```yaml
+svg:
+  artboard: 1000
+  overflow:
+    default: down            # descenders
+    up: [Lu]                 # accents above capitals
+    center: [dollar]         # grows both ways
+```
+
+This affects the font as well as the assets.

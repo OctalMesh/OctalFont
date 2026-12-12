@@ -121,6 +121,9 @@ def subset_codepoints(cfg: FontConfig, available: set[int]) -> dict[str, set[int
     for gs in [*cfg.required_glyphsets, *cfg.optional_glyphsets]:
         groups.setdefault(subset_of(gs), set()).update(glyphnames.glyphset_unicodes(gs))
 
+    # custom glyphs (logos) belong to no glyph set; ship them with latin
+    groups.setdefault("latin", set()).update(cp for cps in cfg.codepoints.values() for cp in cps)
+
     latin = groups.get("latin", set())
     result = {}
 

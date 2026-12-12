@@ -14,6 +14,8 @@ from typing import Any
 
 import yaml
 
+from .select import matches
+
 # Canonical GF strings (https://googlefonts.github.io/gf-guide/requirements.html).
 OFL_LICENSE = (
     "This Font Software is licensed under the SIL Open Font License, "
@@ -49,7 +51,7 @@ class Master:
 class Metrics:
     upm: int = 1000
     cap_height: int = 700
-    x_height: int = 500
+    x_height: int = 560
     ascender: int = 1000
     descender: int = -300
     underline_position: int = -100
@@ -68,6 +70,30 @@ class Spacing:
 @dataclass
 class SvgSettings:
     artboard: float = 1000.0  # SVG artboard side; y=0 is cap height, y=artboard is baseline
+    # Which way an artboard taller than `artboard` grows: "down" (descender), "up"
+    # (accent above) or "center" (both). `up`/`down`/`center` list glyph selectors.
+    overflow: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        unknown = set(self.overflow) - {"default", "up", "down", "center"}
+
+        if unknown or self.overflow.get("default", "down") not in ("up", "down", "center"):
+            raise ConfigError("font.yaml: svg.overflow takes default (up|down|center) and up/down/center lists")
+
+    def baseline(self, name: str, height: float) -> float:
+        """y of the baseline, in SVG units, on an artboard of the given height."""
+        extra = height - self.artboard
+
+        if extra <= 1:  # tolerate Illustrator rounding such as 1000.021
+            return self.artboard
+
+        modes = ("up", "center", "down")
+        # exact glyph names win over globs and Unicode categories
+        mode = next((m for m in modes if name in self.overflow.get(m, [])), None)
+        mode = mode or next((m for m in modes if matches(name, self.overflow.get(m, []))), None)
+        mode = mode or self.overflow.get("default", "down")
+
+        return self.artboard + extra * {"down": 0, "center": 0.5, "up": 1}[mode]
 
 
 @dataclass
@@ -95,6 +121,8 @@ class FontConfig:
     composites_file: str = "composites.yaml"
     features_file: str = "features.fea"
     npm: dict[str, Any] = field(default_factory=dict)  # optional overrides for `octalfont npm`
+    assets: dict[str, Any] = field(default_factory=dict)  # output sets for `octalfont assets`
+    codepoints: dict[str, list[int]] = field(default_factory=dict)  # custom glyphs: name -> code points
 
     @property
     def copyright(self) -> str:
@@ -148,6 +176,26 @@ def _require(data: dict, key: str) -> Any:
     return data[key]
 
 
+def _codepoints(raw: dict) -> dict[str, list[int]]:
+    out, seen = {}, {}
+
+    for name, value in raw.items():
+        values = value if isinstance(value, list) else [value]
+
+        for cp in values:
+            if not isinstance(cp, int) or not 0 <= cp <= 0x10FFFF:
+                raise ConfigError(f"font.yaml: codepoints.{name}: expected a number such as 0xE000")
+
+            if cp in seen:
+                raise ConfigError(f"font.yaml: codepoints: U+{cp:04X} is used by both {seen[cp]} and {name}")
+
+            seen[cp] = name
+
+        out[name] = values
+
+    return out
+
+
 def load_config(path: str | Path) -> FontConfig:
     """Load and validate ``font.yaml``. ``path`` may be the file or the repo root."""
 
@@ -192,6 +240,8 @@ def load_config(path: str | Path) -> FontConfig:
         composites_file=data.get("composites", "composites.yaml"),
         features_file=data.get("features", "features.fea"),
         npm=data.get("npm", {}) or {},
+        assets=data.get("assets", {}) or {},
+        codepoints=_codepoints(data.get("codepoints") or {}),
     )
 
     problems = validate_family_name(cfg.family, [m.style for m in cfg.masters])
