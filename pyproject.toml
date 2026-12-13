@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "octalfont"
-version = "0.2.0"
+version = "0.3.0"
 description = "Shared build tooling for the Octal font families"
 readme = "README.md"
 license = "MIT"
@@ -15,6 +15,7 @@ authors = [
   { name = "OctalMesh", email = "contact@octalmesh.com" },
 ]
 dependencies = [
+  "rich>=13",
   "fonttools[ufo]>=4.50",
   "ufoLib2>=0.17",
   "pyyaml>=6.0",
@@ -25,7 +26,7 @@ dependencies = [
 build = ["fontmake>=3.9", "gftools[qa]>=0.9.90", "brotli>=1.1"]
 assets = ["pillow>=10", "skia-pathops>=0.8"]
 test = ["pytest>=8", "brotli>=1.1", "pillow>=10", "skia-pathops>=0.8"]
-lint = ["ruff>=0.6"]
+lint = ["ruff~=0.17.7", "ty~=1.4", "poethepoet>=0.30"]
 
 [project.scripts]
 octalfont = "octalfont.cli:main"
@@ -35,6 +36,9 @@ Homepage = "https://github.com/OctalMesh/OctalFont"
 Repository = "https://github.com/OctalMesh/OctalFont"
 Issues = "https://github.com/OctalMesh/OctalFont/issues"
 Changelog = "https://github.com/OctalMesh/OctalFont/blob/release/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["octalfont[assets,lint,test]"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/octalfont"]
@@ -52,4 +56,66 @@ target-version = "py310"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "B", "I"]
+select = [
+  "E", "W", "F",  # pycodestyle, pyflakes
+  "B",            # likely bugs
+  "I",            # import order
+  "N",            # naming
+  "UP",           # modern syntax
+  "SIM",          # simplifications
+  "C4",           # comprehensions
+  "PTH",          # pathlib over os.path
+  "RUF",          # Ruff's own rules
+  "D",            # docstrings
+  "PLR2004",      # magic numbers
+]
+ignore = [
+  "D105",  # magic methods
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501", "D", "PLR2004"]  # inline fixtures and expected values
+"src/octalfont/web/readme.py" = ["E501"]  # README template of the npm package
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pep8-naming]
+# fontTools pen protocol
+extend-ignore-names = ["_moveTo", "_lineTo", "_curveToOne"]
+
+[tool.ty.src]
+include = ["src"]
+
+# Task runner: `uv run poe <task>` (or just `poe <task>` inside an activated venv)
+[tool.poe.tasks]
+setup = { cmd = "git submodule update --init", help = "Download the font repositories (fonts/)" }
+doctor = { cmd = "octalfont doctor", help = "Check the environment" }
+lint = { cmd = "ruff check .", help = "Lint" }
+format = { cmd = "ruff format .", help = "Format the code" }
+format-check = { cmd = "ruff format --check .", help = "Fail on unformatted code" }
+typecheck = { cmd = "ty check", help = "Type check src/" }
+test = { cmd = "pytest -q", help = "Run the tests" }
+fix = { sequence = [{ cmd = "ruff check --fix ." }, "format"], help = "Autofix and format" }
+check = { sequence = ["lint", "format-check", "typecheck", "test"], help = "Everything CI runs" }
+
+[tool.poe.tasks.font]
+cmd = "octalfont -C fonts/${name} ${step}"
+help = "Run an octalfont command for one family, e.g. poe font titan check"
+args = [
+  { name = "name", positional = true, help = "titan, cuprum or mercury" },
+  { name = "step", positional = true, help = "sources, check, assets, package or npm" },
+]
+
+[tool.poe.tasks.build]
+cmd = "uv run --extra build octalfont -C fonts/${name} build"
+help = "Compile a family to TTF, e.g. poe build titan"
+args = [{ name = "name", positional = true, help = "titan, cuprum or mercury" }]
+
+[tool.poe.tasks.dev-install]
+cmd = "uv tool install --force --python 3.12 --editable '.[assets,build]'"
+help = "Install the dev version of the CLI globally; edits apply at once"
+
+[tool.poe.tasks.dev-uninstall]
+cmd = "uv tool uninstall octalfont"
+help = "Remove the global dev version"

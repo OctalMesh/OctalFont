@@ -1,5 +1,49 @@
 # octalfont
 
+## 0.3.0
+
+### Minor Changes
+
+- 3b2bd32: Configure the fallback `.notdef` with `notdef:` in `font.yaml`. The npm README
+  and keywords now follow the family instead of assuming a monospaced Octal font,
+  and glyph-set overrides no longer leak between projects.
+
+- 97aaeb3: Add `poe setup`, `doctor`, `build` and `dev-install` tasks, the
+  `octalfont doctor` command and a pinned Python version for `uv`.
+
+- 3b2bd32: Split the tool into feature packages with class-based commands, checks,
+  renderers and version schemes. Python import paths changed; the command line
+  did not.
+
+- 3b2bd32: Show colours, tables and spinners in interactive terminals. CI and pipes keep
+  plain text; `--plain` forces it.
+
+### Patch Changes
+
+- 3b2bd32: The Quality workflow now also checks formatting and types.
+
+- 97aaeb3: Add a Development Guide and a quick start to the contributing files.
+
+- 3b2bd32: Build `í`, `ĵ` and similar letters on the dotless base. When
+  `idotless`/`jdotless` is not drawn they are now reported as missing instead of
+  being built with the dot.
+
+- 97aaeb3: Find `gftools` next to the interpreter, so `octalfont build` works from a global
+  or non-activated install.
+
+- 3b2bd32: Document the code with Google-style docstrings, enforced by Ruff together with a
+  ban on magic numbers.
+
+- 3b2bd32: Add cross-platform tasks: `uv run poe check`, `fix`, `test` and
+  `font <name> <step>`.
+
+- 3b2bd32: Lint with an extended Ruff rule set, format the code with `ruff format` and type
+  check it with `ty`.
+
+- 97aaeb3: Stop crashing when redirected output cannot encode a character (Windows code
+  pages), and read git output as UTF-8. Generated `config.yaml` and asset
+  manifests now use LF line endings on Windows too.
+
 ## 0.2.0
 
 ### Minor Changes

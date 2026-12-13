@@ -1,6 +1,8 @@
 import pytest
 
-from octalfont.config import ConfigError, _codepoints, validate_family_name
+from octalfont.config import validate_family_name
+from octalfont.config.loader import _codepoints
+from octalfont.errors import ConfigError
 
 
 @pytest.mark.parametrize("name", ["Octal Titan", "Octal Cuprum"])

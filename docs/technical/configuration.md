@@ -44,6 +44,11 @@ spacing:
   advance: 850
   zero_width_marks: true
 
+notdef:                        # optional: the box drawn when .notdef.svg is missing
+  advance: 600                 # proportional families only
+  side_margin: 0.1             # fraction of the advance, on each side
+  stroke: 0.1428               # fraction of the cap height (default: 1/7)
+
 metrics:
   upm: 1000
   cap_height: 700
@@ -119,6 +124,10 @@ glyphs:
 | `paths`       | globs that require a changeset in pull requests (`octalfont release check`) |
 
 ## Environment
+
+Output is colourful (tables, spinners) in an interactive terminal and plain in
+pipes and CI. `--plain` or `OCTALFONT_PLAIN=1` forces plain text; `NO_COLOR`
+removes colours.
 
 | Variable            | Effect                                                              |
 |---------------------|---------------------------------------------------------------------|

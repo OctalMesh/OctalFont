@@ -4,10 +4,11 @@ import zipfile
 from pathlib import Path
 
 import pytest
+import ufoLib2
 
-from octalfont.check import check_legal
+from octalfont.check import CheckContext, Finding, LegalCheck
 from octalfont.config import load_config
-from octalfont.package import make_archive
+from octalfont.publish import make_archive
 
 FONT_YAML = """family: Demo Font
 version: "1.002"
@@ -22,12 +23,16 @@ COPYRIGHT = "Copyright 2025 The Demo Font Project Authors (https://github.com/Ex
 @pytest.fixture
 def font_repo(tmp_path: Path) -> Path:
     (tmp_path / "sources").mkdir()
-    (tmp_path / "sources/font.yaml").write_text(FONT_YAML)
-    (tmp_path / "OFL.txt").write_text(f"{COPYRIGHT}\n\nPREAMBLE\n...\n")
-    (tmp_path / "AUTHORS.txt").write_text("Someone <someone@example.com>\n")
-    (tmp_path / "requirements.txt").write_text("octalfont\n")
+    (tmp_path / "sources/font.yaml").write_text(FONT_YAML, encoding="utf-8")
+    (tmp_path / "OFL.txt").write_text(f"{COPYRIGHT}\n\nPREAMBLE\n...\n", encoding="utf-8")
+    (tmp_path / "AUTHORS.txt").write_text("Someone <someone@example.com>\n", encoding="utf-8")
+    (tmp_path / "requirements.txt").write_text("octalfont\n", encoding="utf-8")
 
     return tmp_path
+
+
+def check_legal(cfg) -> list[Finding]:
+    return LegalCheck().run(CheckContext(cfg, ufoLib2.Font()))
 
 
 def levels(root: Path) -> dict[str, str]:
@@ -43,7 +48,7 @@ def test_contributors_file_is_not_required(font_repo):
 
 
 def test_empty_contributors_file_is_flagged_but_not_failed(font_repo):
-    (font_repo / "CONTRIBUTORS.txt").write_text("# Contributors. Format: Name <email>\n")
+    (font_repo / "CONTRIBUTORS.txt").write_text("# Contributors. Format: Name <email>\n", encoding="utf-8")
 
     result = check_legal(load_config(font_repo))
 
@@ -51,7 +56,7 @@ def test_empty_contributors_file_is_flagged_but_not_failed(font_repo):
 
 
 def test_contributors_with_entries_pass(font_repo):
-    (font_repo / "CONTRIBUTORS.txt").write_text("# Contributors\nOlha Example <olha@example.com>\n")
+    (font_repo / "CONTRIBUTORS.txt").write_text("# Contributors\nOlha Example <olha@example.com>\n", encoding="utf-8")
 
     assert [f.level for f in check_legal(load_config(font_repo))] == ["PASS"]
 
@@ -63,7 +68,7 @@ def test_authors_still_required(font_repo):
 
 
 def test_archive_is_deterministic_and_skips_missing_contributors(font_repo, monkeypatch):
-    (font_repo / "README.md").write_text("# Demo\n")
+    (font_repo / "README.md").write_text("# Demo\n", encoding="utf-8")
     (font_repo / "fonts/ttf").mkdir(parents=True)
     (font_repo / "fonts/ttf/DemoFont-Regular.ttf").write_bytes(b"ttf-bytes")
     (font_repo / "fonts/variable").mkdir()

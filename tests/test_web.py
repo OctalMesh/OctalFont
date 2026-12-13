@@ -11,6 +11,7 @@ from fontTools.ttLib.tables._f_v_a_r import Axis
 
 from octalfont import web
 from octalfont.config import load_config
+from octalfont.errors import WebError
 
 FONT_YAML = """family: Demo Font
 version: "1.012"
@@ -45,8 +46,8 @@ def make_ttf(path: Path, weight: int = 400, italic: bool = False) -> None:
 
     glyph = pen.glyph()
 
-    fb.setupGlyf({n: glyph for n in order})
-    fb.setupHorizontalMetrics({n: (500, 50) for n in order})
+    fb.setupGlyf(dict.fromkeys(order, glyph))
+    fb.setupHorizontalMetrics(dict.fromkeys(order, (500, 50)))
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     fb.setupNameTable({"familyName": "Demo Font", "styleName": "Regular"})
     fb.setupOS2(usWeightClass=weight, fsSelection=1 if italic else 0x40)
@@ -58,9 +59,9 @@ def make_ttf(path: Path, weight: int = 400, italic: bool = False) -> None:
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     (tmp_path / "sources").mkdir()
-    (tmp_path / "sources/font.yaml").write_text(FONT_YAML)
-    (tmp_path / "OFL.txt").write_text("Copyright 2025 The Demo Font Project Authors\n")
-    (tmp_path / "AUTHORS.txt").write_text("Someone\n")
+    (tmp_path / "sources/font.yaml").write_text(FONT_YAML, encoding="utf-8")
+    (tmp_path / "OFL.txt").write_text("Copyright 2025 The Demo Font Project Authors\n", encoding="utf-8")
+    (tmp_path / "AUTHORS.txt").write_text("Someone\n", encoding="utf-8")
     make_ttf(tmp_path / "fonts/ttf/DemoFont-Regular.ttf", 400)
     make_ttf(tmp_path / "fonts/ttf/DemoFont-Bold.ttf", 700)
 
@@ -80,13 +81,13 @@ def test_unicode_range_is_compact():
 def test_package_name_defaults_and_override(repo):
     assert web.package_name(load_config(repo)) == "@example/demo-font"
 
-    (repo / "sources/font.yaml").write_text(FONT_YAML + "npm: {name: '@octalmesh/demo'}\n")
+    (repo / "sources/font.yaml").write_text(FONT_YAML + "npm: {name: '@octalmesh/demo'}\n", encoding="utf-8")
 
     assert web.package_name(load_config(repo)) == "@octalmesh/demo"
 
-    (repo / "sources/font.yaml").write_text(FONT_YAML + "npm: {name: 'Bad Name'}\n")
+    (repo / "sources/font.yaml").write_text(FONT_YAML + "npm: {name: 'Bad Name'}\n", encoding="utf-8")
 
-    with pytest.raises(web.WebError):
+    with pytest.raises(WebError):
         web.package_name(load_config(repo))
 
 
@@ -97,16 +98,33 @@ def test_build_package_layout(repo):
 
     names = sorted(p.name for p in pkg.iterdir())
 
-    for expected in ("package.json", "index.css", "400.css", "700.css", "latin-400.css", "cyrillic-700.css",
-                     "latin.css", "cyrillic.css", "files", "metadata.json", "OFL.txt", "AUTHORS.txt", "README.md"):
+    for expected in (
+        "package.json",
+        "index.css",
+        "400.css",
+        "700.css",
+        "latin-400.css",
+        "cyrillic-700.css",
+        "latin.css",
+        "cyrillic.css",
+        "files",
+        "metadata.json",
+        "OFL.txt",
+        "AUTHORS.txt",
+        "README.md",
+    ):
         assert expected in names, expected
 
     files = sorted(p.name for p in (pkg / "files").iterdir())
 
-    assert files == ["demo-font-cyrillic-400-normal.woff2", "demo-font-cyrillic-700-normal.woff2",
-                     "demo-font-latin-400-normal.woff2", "demo-font-latin-700-normal.woff2"]
+    assert files == [
+        "demo-font-cyrillic-400-normal.woff2",
+        "demo-font-cyrillic-700-normal.woff2",
+        "demo-font-latin-400-normal.woff2",
+        "demo-font-latin-700-normal.woff2",
+    ]
 
-    meta = json.loads((pkg / "package.json").read_text())
+    meta = json.loads((pkg / "package.json").read_text(encoding="utf-8"))
 
     assert meta["name"] == "@example/demo-font" and meta["version"] == "1.12.0"
     assert meta["license"] == "OFL-1.1" and meta["exports"]["."] == "./index.css"
@@ -125,14 +143,14 @@ def test_woff2_is_a_real_subset(repo):
 
 def test_css_contents(repo):
     pkg = web.build_package(load_config(repo), repo / "dist/npm")
-    css = (pkg / "index.css").read_text()
+    css = (pkg / "index.css").read_text(encoding="utf-8")
 
     assert css.count("@font-face") == 2
     assert "font-family: 'Demo Font';" in css and "font-weight: 400;" in css
     assert "src: url(./files/demo-font-latin-400-normal.woff2) format('woff2');" in css
     assert "unicode-range: U+0020,U+0041-0042;" in css or "unicode-range: U+0020,U+0041-0042" in css
     assert css.index("cyrillic") < css.index("latin")
-    assert "font-weight: 700;" in (pkg / "700.css").read_text()
+    assert "font-weight: 700;" in (pkg / "700.css").read_text(encoding="utf-8")
 
 
 def test_output_is_reproducible(repo):
@@ -148,7 +166,7 @@ def test_requires_fonts_and_license(repo):
 
     (repo / "OFL.txt").unlink()
 
-    with pytest.raises(web.WebError, match="OFL.txt"):
+    with pytest.raises(WebError, match=r"OFL\.txt"):
         web.build_package(cfg, repo / "dist")
 
     empty = repo / "fonts"
@@ -156,14 +174,14 @@ def test_requires_fonts_and_license(repo):
     for p in sorted(empty.rglob("*.ttf")):
         p.unlink()
 
-    with pytest.raises(web.WebError, match="no built fonts"):
+    with pytest.raises(WebError, match="no built fonts"):
         web.build_package(cfg, repo / "dist")
 
 
 def test_duplicate_faces_are_rejected(repo):
     make_ttf(repo / "fonts/ttf/DemoFont-Other.ttf", 400)
 
-    with pytest.raises(web.WebError, match="same CSS face"):
+    with pytest.raises(WebError, match="same CSS face"):
         web.build_package(load_config(repo), repo / "dist")
 
 
@@ -188,9 +206,9 @@ def test_variable_font_gets_weight_range_and_becomes_default(repo):
     font.save(path)
 
     pkg = web.build_package(load_config(repo), repo / "dist")
-    css = (pkg / "index.css").read_text()
+    css = (pkg / "index.css").read_text(encoding="utf-8")
 
     assert "font-weight: 300 700;" in css
-    assert (pkg / "variable.css").read_text().split("\n\n", 1)[1] == css.split("\n\n", 1)[1]
+    assert (pkg / "variable.css").read_text(encoding="utf-8").split("\n\n", 1)[1] == css.split("\n\n", 1)[1]
     assert (pkg / "files/demo-font-latin-wght-normal.woff2").is_file()
     assert "fvar" in TTFont(pkg / "files/demo-font-latin-wght-normal.woff2")

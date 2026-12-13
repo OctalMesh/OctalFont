@@ -18,33 +18,38 @@ manual setup.
 
 ## Install
 
-### Inside a font repository (recommended)
+### In this repository (tool and fonts together)
 
-The repository already pins the tool:
-
-```sh
-git clone https://github.com/OctalMesh/octalfont-titan && cd octalfont-titan
-python -m venv .venv
-. .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-### In the OctalFont monorepo (working on the tool and the fonts together)
+Follow the [Development Guide](../development.md): there is nothing to install
+besides Git and `uv`.
 
 ```sh
-git clone --recurse-submodules https://github.com/OctalMesh/OctalFont && cd OctalFont
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[build,test]"   # editable: changes to src/ apply immediately
+uv run poe setup
+uv run poe build titan
 ```
 
-Forgot `--recurse-submodules`? Run `git submodule update --init`.
+### In a single font repository
+
+The repository pins the tool version in `requirements.txt`:
+
+```sh
+git clone https://github.com/OctalMesh/octalfont-titan
+cd octalfont-titan
+uv venv --python 3.12
+uv pip install -r requirements.txt
+uv run octalfont build
+```
+
+On macOS and Linux install cairo first (`brew install cairo pkg-config` or
+`sudo apt install libcairo2-dev pkg-config`).
 
 ## Commands
 
-Run them from the font repository root, or point the tool at one with `-C`:
+Run them from a font repository root as `uv run octalfont <command>`, or point
+the tool at a family with `-C`:
 
 ```sh
-octalfont -C fonts/titan check
+uv run octalfont -C fonts/titan check
 ```
 
 | Command                      | What it does                                                                       |
@@ -56,6 +61,7 @@ octalfont -C fonts/titan check
 | `octalfont package`          | zips `fonts/` and the legal files into `dist/<Family>-vX.YYY.zip`                  |
 | `octalfont npm`              | builds the npm package (`dist/npm/<slug>/`: WOFF2 per script, CSS, `package.json`) |
 | `octalfont postprocess FILE` | adds the `meta` table to an already built TTF                                      |
+| `octalfont doctor`           | which `octalfont` runs and what the environment lacks                              |
 | `octalfont release ...`      | changesets, versioning and release gates, see [RELEASING.md](../../RELEASING.md)   |
 
 `check` exits with a non-zero status only on `FAIL`; `WARN` lines are advisory.
@@ -66,7 +72,8 @@ octalfont -C fonts/titan check
 octalfont sources            # after editing an SVG, composites.yaml or font.yaml
 octalfont check --missing    # check for missing glyphs and vertical metrics
 octalfont build              # fonts/ttf/*.ttf (and fonts/variable/ for variable families)
-git add sources && git commit
+git add sources
+git commit
 ```
 
 `sources/ufo/`, `*.designspace` and `sources/config.yaml` are generated but committed:
@@ -79,7 +86,8 @@ Google Fonts needs the sources in the repository, and CI fails when they are sta
 ```sh
 octalfont build
 octalfont npm                    # -> dist/npm/octal-titan/
-cd dist/npm/octal-titan && npm pack --dry-run
+cd dist/npm/octal-titan
+npm pack --dry-run
 ```
 
 The package has WOFF2 files per script and weight (`files/`), CSS with
@@ -103,7 +111,7 @@ SOURCE_DATE_EPOCH=0 octalfont build
 
 | Symptom                           | Fix                                                                        |
 |-----------------------------------|----------------------------------------------------------------------------|
-| `gftools not found`               | install the `build` extra: `pip install "octalfont[build]"`                |
+| `gftools not found`               | monorepo: `uv run poe build <name>`; elsewhere install `octalfont[build]`  |
 | CI: "Generated sources are stale" | run `octalfont sources` and commit `sources/`                              |
 | `fonts/` is empty after `build`   | read the gftools output above the error; the build did not finish          |
 | `check` reports missing glyphs    | `octalfont check --missing`, then draw them in `sources/ai` and export SVG |
