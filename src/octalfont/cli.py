@@ -30,8 +30,10 @@ def cmd_sources(args) -> int:
     res = build_sources(cfg)
 
     for style, rep in res["reports"].items():
-        print(f"{style}: {len(res['ufos'][style])} glyphs, {len(rep['built'])} composites built, "
-              f"{len(rep['missing_parts'])} skipped (missing base/marks)")
+        print(
+            f"{style}: {len(res['ufos'][style])} glyphs, {len(rep['built'])} composites built, "
+            f"{len(rep['missing_parts'])} skipped (missing base/marks)"
+        )
 
     for w in res["warnings"]:
         print("warning:", w)
@@ -63,7 +65,7 @@ def cmd_check(args) -> int:
     findings = check_legal(cfg)
     layer = ufo.layers.defaultLayer
     deepest = min((b[1] for g in ufo if (b := g.getBounds(layer))), default=0)
-    win = (ufo.info.openTypeOS2WinAscent, -ufo.info.openTypeOS2WinDescent)
+    win = (ufo.info.openTypeOS2WinAscent or 0, -(ufo.info.openTypeOS2WinDescent or 0))
     stack = vietnamese_estimate(ufo, comp)
     tallest = max((b[3] for g in ufo if (b := g.getBounds(layer))), default=0)
     findings += check_metrics(cfg, stack, win, deepest, tallest)

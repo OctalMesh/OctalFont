@@ -1,8 +1,8 @@
 # ============================================================================ #
 #                               Quality Workflow                               #
 # ============================================================================ #
-# Runs Ruff on every push to dev and release, and on every pull request        #
-# targeting either branch. Pull requests into dev must also carry a changeset  #
+# Runs Ruff (lint + format) and ty on every push to dev and release, and on    #
+# every PR targeting either branch. PRs into dev must also carry a changeset   #
 # when they touch the package (`octalfont release check`).                     #
 #                                                                              #
 # Skip tags (anywhere in commit message or PR title):                          #
@@ -69,10 +69,16 @@ jobs:
           cache-dependency-path: "pyproject.toml"
 
       - name: "Setup: Install dependencies"
-        run: 'pip install ".[lint]"'
+        run: 'pip install -e ".[lint,test]"'
 
-      - name: "Run: Ruff"
-        run: "ruff check ."
+      - name: "Run: Lint"
+        run: "poe lint"
+
+      - name: "Run: Format check"
+        run: "poe format-check"
+
+      - name: "Run: Type check"
+        run: "poe typecheck"
 
   # Pull requests into dev must carry a changeset
   changeset:

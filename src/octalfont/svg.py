@@ -89,8 +89,7 @@ def _shape_path(tag: str, el: ElementTree.Element) -> str | None:
         rx = float(g("r", g("rx", 0)))
         ry = float(g("r", g("ry", 0)))
 
-        return (f"M{cx - rx},{cy}A{rx},{ry} 0 1 0 {cx + rx},{cy}"
-                f"A{rx},{ry} 0 1 0 {cx - rx},{cy}Z")
+        return f"M{cx - rx},{cy}A{rx},{ry} 0 1 0 {cx + rx},{cy}A{rx},{ry} 0 1 0 {cx - rx},{cy}Z"
 
     return None
 
@@ -170,9 +169,7 @@ def draw_svg(path: Path, pen, transform: Transform) -> float:
 
     root = ElementTree.parse(path).getroot()
     vb = root.get("viewBox")
-    width = float(vb.split()[2]) if vb and len(vb.split()) == 4 else float(
-        str(root.get("width", "1000")).rstrip("px")
-    )
+    width = float(vb.split()[2]) if vb and len(vb.split()) == 4 else float(str(root.get("width", "1000")).rstrip("px"))
 
     def walk(el: ElementTree.Element, t: Transform) -> None:
         tag = el.tag.replace(SVG_NS, "")

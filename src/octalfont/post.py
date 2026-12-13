@@ -12,7 +12,7 @@ def add_meta(path: Path, scripts: list[str]) -> None:
 
     with TTFont(path) as font:
         meta = newTable("meta")
-        meta.data = {"dlng": ", ".join(scripts), "slng": ", ".join(scripts)}
+        meta.data = {"dlng": ", ".join(scripts), "slng": ", ".join(scripts)}  # ty: ignore[invalid-assignment] - meta takes a dict
         font["meta"] = meta
 
         font.save(path)

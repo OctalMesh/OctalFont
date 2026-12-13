@@ -68,7 +68,8 @@ Pull request’и, що стосуються коду (скрипти збірк
 Будь ласка, переконайтеся, що:
 
 - Проєкт успішно збирається
-- Тести проходять (`pytest`), а `ruff check .` не видає зауважень
+- `uv run poe check` проходить (лінт, формат, типи, тести); `uv run poe fix`
+  виправляє стиль автоматично
 - Додано **changeset**: виконайте `octalfont release add` (або
   `octalfont release add --empty` для документації, CI та змін лише в тестах).
   Не редагуйте версії чи `CHANGELOG.md` вручну, див. [RELEASING.md](RELEASING.md)

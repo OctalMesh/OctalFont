@@ -60,9 +60,9 @@ class Metrics:
 
 @dataclass
 class Spacing:
-    mode: str = "monospace"        # "monospace" | "proportional"
-    advance: int = 850             # monospace advance width
-    lsb: int = 75                  # proportional: side bearings added around the SVG body
+    mode: str = "monospace"  # "monospace" | "proportional"
+    advance: int = 850  # monospace advance width
+    lsb: int = 75  # proportional: side bearings added around the SVG body
     rsb: int = 75
     zero_width_marks: bool = True  # combining marks (Mn) get advance 0
 
@@ -98,8 +98,8 @@ class SvgSettings:
 
 @dataclass
 class FontConfig:
-    root: Path                      # repository root
-    sources: Path                   # <root>/sources
+    root: Path  # repository root
+    sources: Path  # <root>/sources
     family: str
     version: str
     copyright_year: int
@@ -211,9 +211,7 @@ def load_config(path: str | Path) -> FontConfig:
     sources = path.parent
     root = sources.parent
 
-    masters = [Master(**m) for m in data.get("masters", [])] or [
-        Master(style="Regular", weight=400, svg="svg")
-    ]
+    masters = [Master(**m) for m in data.get("masters", [])] or [Master(style="Regular", weight=400, svg="svg")]
     glyphsets = data.get("glyphsets", {}) or {}
 
     cfg = FontConfig(

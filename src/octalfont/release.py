@@ -41,12 +41,67 @@ _RANK = {"none": 0, "patch": 1, "minor": 2, "major": 3}
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 FONT_RE = re.compile(r"^(\d+)\.(\d{3})$")
 
-_WORDS_A = ("brave", "calm", "clever", "cold", "eager", "fair", "gentle", "keen", "kind", "late",
-            "neat", "quick", "quiet", "sharp", "silver", "smooth", "solid", "swift", "tidy", "warm")
-_WORDS_B = ("badges", "comets", "fonts", "glyphs", "hinges", "kernels", "lines", "marks", "masters",
-            "pens", "rivers", "serifs", "stems", "strokes", "tables", "tools", "units", "weights")
-_WORDS_C = ("align", "bloom", "build", "check", "drift", "grow", "hold", "land", "learn", "move",
-            "ship", "shine", "sing", "sleep", "turn", "walk", "wave")
+_WORDS_A = (
+    "brave",
+    "calm",
+    "clever",
+    "cold",
+    "eager",
+    "fair",
+    "gentle",
+    "keen",
+    "kind",
+    "late",
+    "neat",
+    "quick",
+    "quiet",
+    "sharp",
+    "silver",
+    "smooth",
+    "solid",
+    "swift",
+    "tidy",
+    "warm",
+)
+_WORDS_B = (
+    "badges",
+    "comets",
+    "fonts",
+    "glyphs",
+    "hinges",
+    "kernels",
+    "lines",
+    "marks",
+    "masters",
+    "pens",
+    "rivers",
+    "serifs",
+    "stems",
+    "strokes",
+    "tables",
+    "tools",
+    "units",
+    "weights",
+)
+_WORDS_C = (
+    "align",
+    "bloom",
+    "build",
+    "check",
+    "drift",
+    "grow",
+    "hold",
+    "land",
+    "learn",
+    "move",
+    "ship",
+    "shine",
+    "sing",
+    "sleep",
+    "turn",
+    "walk",
+    "wave",
+)
 
 
 class ReleaseError(RuntimeError):
@@ -60,17 +115,17 @@ class ReleaseError(RuntimeError):
 
 @dataclass
 class Config:
-    name: str                                      # changelog heading and changeset key
-    scheme: str = "semver"                         # "semver" | "font"
+    name: str  # changelog heading and changeset key
+    scheme: str = "semver"  # "semver" | "font"
     version_file: str = "pyproject.toml"
     base_branch: str = "dev"
     release_branch: str = "release"
     tag_prefix: str = "v"
     changelog: str = "CHANGELOG.md"
-    paths: list[str] = field(default_factory=list) # globs that require a changeset
+    paths: list[str] = field(default_factory=list)  # globs that require a changeset
 
     @classmethod
-    def load(cls, root: Path) -> "Config":
+    def load(cls, root: Path) -> Config:
         path = root / CHANGESET_DIR / CONFIG_NAME
 
         if not path.is_file():
@@ -203,7 +258,7 @@ def write_version(root: Path, cfg: Config, version: str) -> None:
 @dataclass
 class Changeset:
     path: Path
-    bump: str          # "none" for an empty changeset
+    bump: str  # "none" for an empty changeset
     summary: str
 
     @property
@@ -283,8 +338,7 @@ def random_name(rng: random.Random | None = None) -> str:
     return "-".join((rng.choice(_WORDS_A), rng.choice(_WORDS_B), rng.choice(_WORDS_C)))
 
 
-def add_changeset(root: Path, cfg: Config, bump: str | None, summary: str = "",
-                  name: str | None = None) -> Path:
+def add_changeset(root: Path, cfg: Config, bump: str | None, summary: str = "", name: str | None = None) -> Path:
     directory = root / CHANGESET_DIR
     directory.mkdir(exist_ok=True)
 
@@ -362,7 +416,7 @@ def prepend_changelog(root: Path, cfg: Config, section: str) -> None:
 
     if path.is_file():
         text = path.read_text(encoding="utf-8")
-        body = text[len(header):].lstrip("\n") if text.startswith(header) else text
+        body = text[len(header) :].lstrip("\n") if text.startswith(header) else text
     else:
         body = ""
 
@@ -487,22 +541,31 @@ def check_pr(root: Path, cfg: Config, base: str, head: str = "HEAD") -> str | No
     """Return a problem description if the diff needs a changeset but has none."""
 
     changes = changed_files(root, base, head)
-    added = [n for s, n in changes if s == "A" and n.startswith(f"{CHANGESET_DIR}/") and n.endswith(".md")
-             and Path(n).name not in NON_CHANGESET_FILES]
+    added = [
+        n
+        for s, n in changes
+        if s == "A"
+        and n.startswith(f"{CHANGESET_DIR}/")
+        and n.endswith(".md")
+        and Path(n).name not in NON_CHANGESET_FILES
+    ]
 
     if added:
         return None
 
-    relevant = [n for s, n in changes if not n.startswith(f"{CHANGESET_DIR}/")
-                and any(fnmatch.fnmatch(n, g) for g in cfg.paths)]
+    relevant = [
+        n for s, n in changes if not n.startswith(f"{CHANGESET_DIR}/") and any(fnmatch.fnmatch(n, g) for g in cfg.paths)
+    ]
 
     if not relevant:
         return None
 
     shown = ", ".join(relevant[:5]) + (" ..." if len(relevant) > 5 else "")
 
-    return (f"this change touches release-relevant files ({shown}) but adds no changeset. "
-            "Run `octalfont release add` (or `octalfont release add --empty` if no release is needed).")
+    return (
+        f"this change touches release-relevant files ({shown}) but adds no changeset. "
+        "Run `octalfont release add` (or `octalfont release add --empty` if no release is needed)."
+    )
 
 
 def list_versions(root: Path, cfg: Config) -> list[tuple[Version, str]]:
@@ -511,7 +574,7 @@ def list_versions(root: Path, cfg: Config) -> list[tuple[Version, str]]:
 
     for tag in tags:
         try:
-            found.append((parse_version(tag[len(cfg.tag_prefix):], cfg.scheme), tag))
+            found.append((parse_version(tag[len(cfg.tag_prefix) :], cfg.scheme), tag))
         except ReleaseError:
             continue
 
@@ -591,7 +654,9 @@ def cmd_status(args: argparse.Namespace) -> int:
 
     nxt = next_version(root, cfg)
 
-    print(f"\ncurrent {read_version(root, cfg)} -> next {nxt}" if nxt else "\nNothing releasable (only empty changesets).")
+    print(
+        f"\ncurrent {read_version(root, cfg)} -> next {nxt}" if nxt else "\nNothing releasable (only empty changesets)."
+    )
 
     return 0
 
@@ -671,7 +736,7 @@ def cmd_previous(args: argparse.Namespace) -> int:
     return 0
 
 
-def register(sub: "argparse._SubParsersAction") -> None:
+def register(sub: argparse._SubParsersAction) -> None:
     """Attach ``release`` and its sub-commands to the main parser."""
     p = sub.add_parser("release", help="changesets, versioning and release gates")
     rs = p.add_subparsers(dest="release_cmd", required=True)
@@ -710,4 +775,3 @@ def register(sub: "argparse._SubParsersAction") -> None:
     pr = rs.add_parser("previous", help="print the highest released tag below VERSION")
     pr.add_argument("version")
     pr.set_defaults(fn=cmd_previous)
-

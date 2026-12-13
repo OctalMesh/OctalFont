@@ -42,7 +42,7 @@ class GlyphInfo:
         return self.category == "Letter"
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def glyph_info(name: str) -> GlyphInfo:
     """Resolve a nice glyph name to its Unicode value and category."""
 
@@ -67,7 +67,7 @@ def _read(name: str, suffix: str) -> str:
     return ref.read_text(encoding="utf-8")
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def glyphset_unicodes(glyphset: str) -> list[int]:
     """Codepoints of a glyph set (e.g. ``GF_Latin_Core``)."""
     out = []
@@ -81,13 +81,13 @@ def glyphset_unicodes(glyphset: str) -> list[int]:
     return sorted(out)
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _nice_names(glyphset: str) -> tuple[str, ...]:
     lines = _read(glyphset, ".names.txt").splitlines()
     return tuple(ln.strip() for ln in lines if ln.strip() and not ln.startswith("#"))
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def nice_name_map(*glyphset_names: str) -> dict[int, str]:
     """codepoint -> GF nice name for the given glyphsets."""
 

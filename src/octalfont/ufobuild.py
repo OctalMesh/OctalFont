@@ -113,9 +113,12 @@ def _production_names(ufo: ufoLib2.Font) -> dict[str, str]:
     """Nice name -> production (AGL / uniXXXX) name; compiled fonts must use the latter."""
     from glyphsLib.glyphdata import get_glyph
 
-    out = {}
+    out: dict[str, str] = {}
 
     for g in ufo:
+        if g.name is None:
+            continue
+
         prod = get_glyph(g.name).production_name
 
         if prod and prod != g.name:
@@ -141,7 +144,7 @@ def ensure_notdef(ufo: ufoLib2.Font, cfg: FontConfig) -> bool:
 
         pen.moveTo(pts[0])
 
-        for q in (reversed(pts[1:]) if cw else pts[1:]):
+        for q in reversed(pts[1:]) if cw else pts[1:]:
             pen.lineTo(q)
 
         pen.closePath()
@@ -150,9 +153,12 @@ def ensure_notdef(ufo: ufoLib2.Font, cfg: FontConfig) -> bool:
 
 
 def _categories(ufo: ufoLib2.Font) -> dict[str, str]:
-    out = {}
+    out: dict[str, str] = {}
 
     for g in ufo:
+        if g.name is None:
+            continue
+
         info = glyph_info(g.name)
         out[g.name] = "mark" if info.is_nonspacing_mark else "base"
 
@@ -165,7 +171,9 @@ def build_master(cfg: FontConfig, master: Master, comp: CompositeConfig):
     warnings = import_svgs(ufo, cfg, cfg.sources / master.svg)
 
     if ensure_notdef(ufo, cfg):
-        warnings.append(".notdef was empty or missing; generated a default box (draw sources/svg/.../.notdef.svg to replace)")
+        warnings.append(
+            ".notdef was empty or missing; generated a default box (draw sources/svg/.../.notdef.svg to replace)"
+        )
 
     glyphsets = cfg.required_glyphsets + cfg.optional_glyphsets
     targets = sorted({u for gs in glyphsets for u in glyphset_unicodes(gs)})
@@ -178,8 +186,8 @@ def build_master(cfg: FontConfig, master: Master, comp: CompositeConfig):
     ufo.lib["public.postscriptNames"] = _production_names(ufo)
     ufo.lib["com.github.googlei18n.ufo2ft.useProductionNames"] = True
     fea = cfg.sources / cfg.features_file
-    ufo.features.text = fea.read_text(encoding="utf-8") if fea.is_file() else (
-        "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n"
+    ufo.features.text = (
+        fea.read_text(encoding="utf-8") if fea.is_file() else ("languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n")
     )
 
     return ufo, report, warnings

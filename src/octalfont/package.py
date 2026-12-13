@@ -32,8 +32,9 @@ def make_archive(cfg: FontConfig, out_dir: Path) -> Path:
     epoch = int(os.environ.get("SOURCE_DATE_EPOCH", "315532800"))
     stamp = time.gmtime(max(epoch, 315532800))[:6]
 
-    entries: list[tuple[Path, str]] = [(p, f"{stem}/fonts/{p.relative_to(fonts).as_posix()}")
-                                       for p in sorted(fonts.rglob("*")) if p.is_file()]
+    entries: list[tuple[Path, str]] = [
+        (p, f"{stem}/fonts/{p.relative_to(fonts).as_posix()}") for p in sorted(fonts.rglob("*")) if p.is_file()
+    ]
     entries += [(cfg.root / name, f"{stem}/{name}") for name in LEGAL_FILES if (cfg.root / name).is_file()]
 
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zf:

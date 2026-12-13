@@ -8,8 +8,12 @@ from octalfont.cli import main
 
 
 def tool_repo(git_repo, version="0.0.0", extra=None):
-    files = {"pyproject.toml": PYPROJECT.format(v=version), ".changeset/config.json": TOOL_CONFIG,
-             ".changeset/README.md": "# Changesets\n", "src/demo.py": "x = 1\n"}
+    files = {
+        "pyproject.toml": PYPROJECT.format(v=version),
+        ".changeset/config.json": TOOL_CONFIG,
+        ".changeset/README.md": "# Changesets\n",
+        "src/demo.py": "x = 1\n",
+    }
 
     files.update(extra or {})
 
@@ -26,18 +30,30 @@ def cs(bump: str | None, summary: str = "Did a thing.", name: str = "demo") -> s
 # versioning
 
 
-@pytest.mark.parametrize("current,bump,expected", [
-    ("0.0.0", "minor", "0.1.0"), ("0.1.4", "patch", "0.1.5"), ("0.1.4", "minor", "0.2.0"),
-    ("0.1.4", "major", "1.0.0"), ("1.9.9", "major", "2.0.0"),
-])
+@pytest.mark.parametrize(
+    "current,bump,expected",
+    [
+        ("0.0.0", "minor", "0.1.0"),
+        ("0.1.4", "patch", "0.1.5"),
+        ("0.1.4", "minor", "0.2.0"),
+        ("0.1.4", "major", "1.0.0"),
+        ("1.9.9", "major", "2.0.0"),
+    ],
+)
 def test_semver_bumps(current, bump, expected):
     assert r.bump_version(current, bump, "semver") == expected
 
 
-@pytest.mark.parametrize("current,bump,expected", [
-    ("0.000", "major", "1.000"), ("1.000", "minor", "1.001"), ("1.009", "patch", "1.010"),
-    ("1.999", "major", "2.000"), ("1.012", "major", "2.000"),
-])
+@pytest.mark.parametrize(
+    "current,bump,expected",
+    [
+        ("0.000", "major", "1.000"),
+        ("1.000", "minor", "1.001"),
+        ("1.009", "patch", "1.010"),
+        ("1.999", "major", "2.000"),
+        ("1.012", "major", "2.000"),
+    ],
+)
 def test_font_bumps(current, bump, expected):
     assert r.bump_version(current, bump, "font") == expected
 
@@ -142,11 +158,14 @@ def test_changesets_compatible_with_js_changesets_format(tmp_path):
 
 
 def test_apply_version_consumes_changesets_and_writes_changelog(git_repo):
-    root = tool_repo(git_repo, extra={
-        ".changeset/a.md": cs("patch", "Fix a bug."),
-        ".changeset/b.md": cs("minor", "Add a feature.\nSecond line."),
-        ".changeset/c.md": cs(None),
-    })
+    root = tool_repo(
+        git_repo,
+        extra={
+            ".changeset/a.md": cs("patch", "Fix a bug."),
+            ".changeset/b.md": cs("minor", "Add a feature.\nSecond line."),
+            ".changeset/c.md": cs(None),
+        },
+    )
     cfg = r.Config.load(root)
 
     assert r.next_version(root, cfg) == "0.1.0"
@@ -197,8 +216,13 @@ def test_dry_run_changes_nothing(git_repo):
 
 
 def test_font_scheme_end_to_end(git_repo):
-    root = git_repo({"sources/font.yaml": FONT_YAML.format(v="0.000"), ".changeset/config.json": FONT_CONFIG,
-                     ".changeset/first.md": '---\n"demo-font": major\n---\n\nFirst public release.\n'})
+    root = git_repo(
+        {
+            "sources/font.yaml": FONT_YAML.format(v="0.000"),
+            ".changeset/config.json": FONT_CONFIG,
+            ".changeset/first.md": '---\n"demo-font": major\n---\n\nFirst public release.\n',
+        }
+    )
     cfg = r.Config.load(root)
 
     assert r.apply_version(root, cfg) == "1.000"

@@ -19,6 +19,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field, fields
 from pathlib import Path
+from typing import Any
 
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -39,16 +40,16 @@ _HEX = re.compile(r"#(?:[0-9a-fA-F]{3}){1,2}")
 @dataclass
 class Target:
     name: str
-    format: str                                                # "svg" | "png"
-    out: str                                                   # output directory, relative to the font repository
-    frame: str = "fixed"                                       # "fixed": same canvas for every glyph; "artboard": grows to fit the ink
-    padding: float = 0.0                                       # air on each side, as a fraction of the artboard
-    size: int = 100                                            # png: canvas side in pixels
-    color: str = "#000000"                                     # png: ink colour
-    antialias: bool = False                                    # png: smooth edges
-    theme: dict = field(default_factory=dict)                  # svg: {light: "#000", dark: "#fff"}
-    style: str = ""                                            # svg: raw CSS, replaces the CSS generated from `theme`
-    keep_empty: bool = False                                   # also write glyphs without outlines (spaces are always written)
+    format: str  # "svg" | "png"
+    out: str  # output directory, relative to the font repository
+    frame: str = "fixed"  # "fixed": same canvas for every glyph; "artboard": grows to fit the ink
+    padding: float = 0.0  # air on each side, as a fraction of the artboard
+    size: int = 100  # png: canvas side in pixels
+    color: str = "#000000"  # png: ink colour
+    antialias: bool = False  # png: smooth edges
+    theme: dict = field(default_factory=dict)  # svg: {light: "#000", dark: "#fff"}
+    style: str = ""  # svg: raw CSS, replaces the CSS generated from `theme`
+    keep_empty: bool = False  # also write glyphs without outlines (spaces are always written)
     include: list = field(default_factory=lambda: ["*"])
     exclude: list = field(default_factory=lambda: [".notdef"])
 
@@ -178,7 +179,7 @@ def render_svg(path, frame, unit: float, t: Target) -> str:
         path.draw(TransformPen(pen, (k, 0, 0, -k, -x0 * k, (y0 + h) * k)))
         lines.append(f'  <path d="{pen.getCommands()}"/>')
 
-    return "\n".join(lines + ["</svg>"]) + "\n"
+    return "\n".join([*lines, "</svg>"]) + "\n"
 
 
 class _FlattenPen(BasePen):
@@ -187,21 +188,21 @@ class _FlattenPen(BasePen):
         self.contours: list[list[tuple[float, float]]] = []
         self.steps = steps
 
-    def _moveTo(self, p):
-        self.contours.append([p])
+    def _moveTo(self, pt):
+        self.contours.append([pt])
 
-    def _lineTo(self, p):
-        self.contours[-1].append(p)
+    def _lineTo(self, pt):
+        self.contours[-1].append(pt)
 
-    def _curveToOne(self, p1, p2, p3):
+    def _curveToOne(self, pt1, pt2, pt3):
         p0 = self.contours[-1][-1]
 
         for i in range(1, self.steps + 1):
             u = i / self.steps
             v = 1 - u
-            self.contours[-1].append(tuple(
-                v**3 * p0[k] + 3 * v * v * u * p1[k] + 3 * v * u * u * p2[k] + u**3 * p3[k] for k in (0, 1)
-            ))
+            self.contours[-1].append(
+                tuple(v**3 * p0[k] + 3 * v * v * u * pt1[k] + 3 * v * u * u * pt2[k] + u**3 * pt3[k] for k in (0, 1))
+            )
 
 
 def _rasterize(contours, side: int) -> bytearray:
@@ -221,7 +222,7 @@ def _rasterize(contours, side: int) -> bytearray:
             i, j = max(0, math.ceil(left - 0.5)), min(side, math.ceil(right - 0.5))
 
             if j > i:
-                buf[row * side + i:row * side + j] = b"\xff" * (j - i)
+                buf[row * side + i : row * side + j] = b"\xff" * (j - i)
 
     return buf
 
@@ -246,7 +247,7 @@ def render_png(path, frame, t: Target):
 
     hexa = t.color.lstrip("#")
     hexa = "".join(c * 2 for c in hexa) if len(hexa) == 3 else hexa
-    rgb = [int(hexa[i:i + 2], 16) for i in (0, 2, 4)]
+    rgb = [int(hexa[i : i + 2], 16) for i in (0, 2, 4)]
     img = Image.new("P", (t.size, t.size))
 
     if t.antialias:  # palette index == opacity
@@ -261,8 +262,15 @@ def render_png(path, frame, t: Target):
     return img
 
 
-_GROUPS = {"Lu": "uppercase", "Ll": "lowercase", "Nd": "digits", "Mn": "marks", "Sk": "marks", "Lm": "marks",
-           "Zs": "punctuation"}
+_GROUPS = {
+    "Lu": "uppercase",
+    "Ll": "lowercase",
+    "Nd": "digits",
+    "Mn": "marks",
+    "Sk": "marks",
+    "Lm": "marks",
+    "Zs": "punctuation",
+}
 
 
 def _group(name: str, sources: dict[str, str]) -> str:
@@ -311,15 +319,18 @@ def build_assets(cfg: FontConfig, only: list[str] | None = None) -> dict[str, di
     targets = {n: t for n, t in targets.items() if not only or n in only}
     comp = CompositeConfig.load(cfg.sources / cfg.composites_file)
     written: dict[str, list[str]] = {n: [] for n in targets}
-    report = {n: {"files": 0, "shifted": [], "scaled": [], "empty": []} for n in targets}
+    report: dict[str, dict[str, Any]] = {n: {"files": 0, "shifted": [], "scaled": [], "empty": []} for n in targets}
     unit = cfg.metrics.cap_height / cfg.svg.artboard
 
     for master in cfg.masters:
         ufo, _, _ = build_master(cfg, master, comp)
-        sources = {p.stem: p.parent.name for p in (cfg.sources / master.svg).rglob("*.svg")
-                   if p.parent != cfg.sources / master.svg}
+        sources = {
+            p.stem: p.parent.name
+            for p in (cfg.sources / master.svg).rglob("*.svg")
+            if p.parent != cfg.sources / master.svg
+        }
         style = master.style.replace(" ", "") if len(cfg.masters) > 1 else ""
-        paths = {name: outline(ufo, name) for name in ufo.keys()}
+        paths = {name: outline(ufo, name) for name in ufo.keys()}  # noqa: SIM118 - Font iterates glyphs, not names
 
         for tname, t in targets.items():
             for name in ufo.lib["public.glyphOrder"]:
@@ -328,7 +339,11 @@ def build_assets(cfg: FontConfig, only: list[str] | None = None) -> dict[str, di
 
                 path, uni = paths[name], glyph_info(name).unicode
 
-                if path is None and not t.keep_empty and not (uni is not None and unicodedata.category(chr(uni)) == "Zs"):
+                if (
+                    path is None
+                    and not t.keep_empty
+                    and not (uni is not None and unicodedata.category(chr(uni)) == "Zs")
+                ):
                     report[tname]["empty"].append(name)
                     continue
 

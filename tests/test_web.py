@@ -45,8 +45,8 @@ def make_ttf(path: Path, weight: int = 400, italic: bool = False) -> None:
 
     glyph = pen.glyph()
 
-    fb.setupGlyf({n: glyph for n in order})
-    fb.setupHorizontalMetrics({n: (500, 50) for n in order})
+    fb.setupGlyf(dict.fromkeys(order, glyph))
+    fb.setupHorizontalMetrics(dict.fromkeys(order, (500, 50)))
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     fb.setupNameTable({"familyName": "Demo Font", "styleName": "Regular"})
     fb.setupOS2(usWeightClass=weight, fsSelection=1 if italic else 0x40)
@@ -97,14 +97,31 @@ def test_build_package_layout(repo):
 
     names = sorted(p.name for p in pkg.iterdir())
 
-    for expected in ("package.json", "index.css", "400.css", "700.css", "latin-400.css", "cyrillic-700.css",
-                     "latin.css", "cyrillic.css", "files", "metadata.json", "OFL.txt", "AUTHORS.txt", "README.md"):
+    for expected in (
+        "package.json",
+        "index.css",
+        "400.css",
+        "700.css",
+        "latin-400.css",
+        "cyrillic-700.css",
+        "latin.css",
+        "cyrillic.css",
+        "files",
+        "metadata.json",
+        "OFL.txt",
+        "AUTHORS.txt",
+        "README.md",
+    ):
         assert expected in names, expected
 
     files = sorted(p.name for p in (pkg / "files").iterdir())
 
-    assert files == ["demo-font-cyrillic-400-normal.woff2", "demo-font-cyrillic-700-normal.woff2",
-                     "demo-font-latin-400-normal.woff2", "demo-font-latin-700-normal.woff2"]
+    assert files == [
+        "demo-font-cyrillic-400-normal.woff2",
+        "demo-font-cyrillic-700-normal.woff2",
+        "demo-font-latin-400-normal.woff2",
+        "demo-font-latin-700-normal.woff2",
+    ]
 
     meta = json.loads((pkg / "package.json").read_text())
 
@@ -148,7 +165,7 @@ def test_requires_fonts_and_license(repo):
 
     (repo / "OFL.txt").unlink()
 
-    with pytest.raises(web.WebError, match="OFL.txt"):
+    with pytest.raises(web.WebError, match=r"OFL\.txt"):
         web.build_package(cfg, repo / "dist")
 
     empty = repo / "fonts"

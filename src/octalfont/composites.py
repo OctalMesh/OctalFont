@@ -53,7 +53,7 @@ class CompositeConfig:
     glyphs: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     @classmethod
-    def load(cls, path: Path) -> "CompositeConfig":
+    def load(cls, path: Path) -> CompositeConfig:
         if not path.is_file():
             return cls()
 
@@ -151,14 +151,12 @@ def place_marks(
             bottom_y = mb[1] + dy + ov.get("dy", 0)
             n_below += 1
 
-        out.append(Placement(mark, round(ax - mcx + ov.get("dx", 0)),
-                             round(dy + ov.get("dy", 0)), side))
+        out.append(Placement(mark, round(ax - mcx + ov.get("dx", 0)), round(dy + ov.get("dy", 0)), side))
 
     return out
 
 
-def estimate_stack_top(font: ufoLib2.Font, cfg: CompositeConfig, base: str,
-                       codepoints: list[int]) -> float | None:
+def estimate_stack_top(font: ufoLib2.Font, cfg: CompositeConfig, base: str, codepoints: list[int]) -> float | None:
     """Highest point of ``base`` + marks without creating a glyph."""
 
     cmap = _cmap(font)
@@ -204,8 +202,9 @@ def _add_composite(font, name, cp, base, placements) -> None:
         g.components.append(Component(baseGlyph=p.mark, transformation=(1, 0, 0, 1, p.dx, p.dy)))
 
 
-def build_composites(font: ufoLib2.Font, cfg: CompositeConfig,
-                     targets: list[int], glyphsets: list[str]) -> dict[str, list[str]]:
+def build_composites(
+    font: ufoLib2.Font, cfg: CompositeConfig, targets: list[int], glyphsets: list[str]
+) -> dict[str, list[str]]:
     """Create composite glyphs; returns a report ``{built, skipped, missing}``."""
     report: dict[str, list[str]] = {"built": [], "skipped_drawn": [], "missing_parts": []}
     cmap = _cmap(font)

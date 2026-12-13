@@ -145,10 +145,10 @@ def subset_codepoints(cfg: FontConfig, available: set[int]) -> dict[str, set[int
 @dataclass
 class Face:
     path: Path
-    weight: tuple[int, int]                # (min, max); equal for a static font
+    weight: tuple[int, int]  # (min, max); equal for a static font
     italic: bool
     variable: bool
-    stretch: tuple[int, int] | None = None # wdth axis percentages, variable fonts only
+    stretch: tuple[int, int] | None = None  # wdth axis percentages, variable fonts only
 
     @property
     def weight_css(self) -> str:
@@ -169,18 +169,18 @@ class Face:
 
 def read_face(path: Path) -> Face:
     with TTFont(path, lazy=True, recalcTimestamp=False) as font:
-        italic = bool(font["OS/2"].fsSelection & 1) or bool(font["head"].macStyle & 2)
+        italic = bool(font["OS/2"].fsSelection & 1) or bool(font["head"].macStyle & 2)  # ty: ignore[missing-attribute]
 
         if "fvar" in font:
             axes = {a.axisTag: a for a in font["fvar"].axes}
             w = axes.get("wght")
-            weight = (round(w.minValue), round(w.maxValue)) if w else (font["OS/2"].usWeightClass,) * 2
+            weight = (round(w.minValue), round(w.maxValue)) if w else (font["OS/2"].usWeightClass,) * 2  # ty: ignore[missing-attribute]
             d = axes.get("wdth")
             stretch = (round(d.minValue), round(d.maxValue)) if d else None
 
             return Face(path, weight, italic, True, stretch)
 
-        return Face(path, (font["OS/2"].usWeightClass,) * 2, italic, False)
+        return Face(path, (font["OS/2"].usWeightClass,) * 2, italic, False)  # ty: ignore[missing-attribute]
 
 
 def find_faces(cfg: FontConfig) -> list[Face]:
@@ -208,7 +208,7 @@ def cmap_of(path: Path) -> set[int]:
 def write_woff2(src: Path, dst: Path, codepoints: set[int]) -> None:
     options = subset.Options()
     options.layout_features = ["*"]
-    options.name_IDs = ["*"]
+    options.name_IDs = ["*"]  # ty: ignore[invalid-assignment]
     options.notdef_outline = True
     options.hinting = True
     options.glyph_names = False
@@ -250,7 +250,9 @@ def font_face(cfg: FontConfig, face: Face, sub: str, codepoints: set[int], stem:
 
 
 def banner(cfg: FontConfig, what: str) -> str:
-    return f"/* {cfg.family} {cfg.version} - {what}\n * {cfg.copyright}\n * SIL Open Font License 1.1 - see OFL.txt */\n"
+    return (
+        f"/* {cfg.family} {cfg.version} - {what}\n * {cfg.copyright}\n * SIL Open Font License 1.1 - see OFL.txt */\n"
+    )
 
 
 # ============================================================================ #
@@ -360,8 +362,10 @@ def build_package(cfg: FontConfig, out_dir: Path) -> Path:
 
         css_files[f"{face.key}.css"] = blocks
 
-    default = next((f for f in faces if f.variable and not f.italic),
-                   next((f for f in faces if not f.italic and f.weight[0] == 400), faces[0]))
+    default = next(
+        (f for f in faces if f.variable and not f.italic),
+        next((f for f in faces if not f.italic and f.weight[0] == 400), faces[0]),
+    )
     css_files["index.css"] = css_files[f"{default.key}.css"]
 
     for sub in subsets:
@@ -404,8 +408,10 @@ def build_package(cfg: FontConfig, out_dir: Path) -> Path:
         "packageVersion": version,
         "license": "OFL-1.1",
         "defaultFace": default.key,
-        "faces": [{"key": f.key, "weight": f.weight_css, "style": "italic" if f.italic else "normal",
-                   "variable": f.variable} for f in faces],
+        "faces": [
+            {"key": f.key, "weight": f.weight_css, "style": "italic" if f.italic else "normal", "variable": f.variable}
+            for f in faces
+        ],
         "subsets": {s: unicode_range(c) for s, c in subsets.items()},
     }
     (pkg / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
