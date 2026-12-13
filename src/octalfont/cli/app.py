@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import io
+import sys
 
 from .. import __version__
 from ..errors import OctalFontError
@@ -30,6 +32,13 @@ def create_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _never_fail_on_output() -> None:
+    """Replace characters a redirected Windows stream (cp1251 ...) cannot encode."""
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the tool.
 
@@ -39,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     Returns:
         The exit code.
     """
+    _never_fail_on_output()
     args = create_parser().parse_args(argv)
     ui = create_reporter(args.plain)
 

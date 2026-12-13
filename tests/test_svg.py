@@ -6,7 +6,7 @@ from octalfont.sources.svg import draw_svg, parse_transform
 
 def _bounds(tmp_path, body, viewbox="0 0 1000 1000"):
     f = tmp_path / "g.svg"
-    f.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}">{body}</svg>')
+    f.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}">{body}</svg>', encoding="utf-8")
 
     pen = BoundsPen(None)
     width = draw_svg(f, pen, Transform())

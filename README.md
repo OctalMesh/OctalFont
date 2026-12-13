@@ -135,25 +135,18 @@ The font repositories are completely independent: each one carries its sources, 
   <h2>Quick Start</h2>
 </div>
 
-**Build a font** (needs Python 3.10+ and Git):
+You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
-git clone https://github.com/OctalMesh/octalfont-titan && cd octalfont-titan
-python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                  # installs the pinned octalfont[build]
-octalfont check --missing                        # checks legal files, vertical metrics and glyph-set coverage
-octalfont build                                  # writes fonts/ttf/*.ttf
+git clone https://github.com/OctalMesh/OctalFont
+cd OctalFont
+uv run poe setup          # download the font repositories
+uv run poe check          # lint, format, types, tests
+uv run poe build titan    # compile a family (macOS and Linux also need cairo)
 ```
 
-**Work on the tool and the fonts together:**
-
-```sh
-git clone --recurse-submodules https://github.com/OctalMesh/OctalFont && cd OctalFont
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[build,test]"                   # editable install
-octalfont -C fonts/titan check                   # run any command against a family
-pytest                                           # the tool's tests
-```
+The [Development Guide](docs/development.md) explains how it works, how to try an
+unreleased version of the tool and what to do when something fails.
 
 | Command                 | What it does                                                          |
 |-------------------------|-----------------------------------------------------------------------|
@@ -226,10 +219,10 @@ OctalFont/
 </div>
 
 ```sh
-pip install -e ".[test,lint]"
-pytest                            # tests
-ruff check .                      # lint
-octalfont release add             # describe your change (required for package changes)
+uv run poe fix                    # autofix and format
+uv run poe check                  # what CI runs
+uv run octalfont release add      # describe your change (required for package changes)
+uv run poe dev-install            # try your version as a global `octalfont` command
 ```
 
 Pull requests target `dev` and carry a **changeset**; the rest of the release is

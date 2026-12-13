@@ -89,6 +89,8 @@ include = ["src"]
 
 # Task runner: `uv run poe <task>` (or just `poe <task>` inside an activated venv)
 [tool.poe.tasks]
+setup = { cmd = "git submodule update --init", help = "Download the font repositories (fonts/)" }
+doctor = { cmd = "octalfont doctor", help = "Check the environment" }
 lint = { cmd = "ruff check .", help = "Lint" }
 format = { cmd = "ruff format .", help = "Format the code" }
 format-check = { cmd = "ruff format --check .", help = "Fail on unformatted code" }
@@ -99,8 +101,21 @@ check = { sequence = ["lint", "format-check", "typecheck", "test"], help = "Ever
 
 [tool.poe.tasks.font]
 cmd = "octalfont -C fonts/${name} ${step}"
-help = "Run an octalfont command for one family, e.g. poe font titan build"
+help = "Run an octalfont command for one family, e.g. poe font titan check"
 args = [
   { name = "name", positional = true, help = "titan, cuprum or mercury" },
-  { name = "step", positional = true, help = "sources, check, build, assets or package" },
+  { name = "step", positional = true, help = "sources, check, assets, package or npm" },
 ]
+
+[tool.poe.tasks.build]
+cmd = "uv run --extra build octalfont -C fonts/${name} build"
+help = "Compile a family to TTF, e.g. poe build titan"
+args = [{ name = "name", positional = true, help = "titan, cuprum or mercury" }]
+
+[tool.poe.tasks.dev-install]
+cmd = "uv tool install --force --python 3.12 --editable '.[assets,build]'"
+help = "Install the dev version of the CLI globally; edits apply at once"
+
+[tool.poe.tasks.dev-uninstall]
+cmd = "uv tool uninstall octalfont"
+help = "Remove the global dev version"

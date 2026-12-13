@@ -26,4 +26,4 @@ def clean_stale(directory: Path, written: list[str]) -> None:
         if stale.is_relative_to(directory.resolve()):
             stale.unlink(missing_ok=True)
 
-    manifest.write_text(json.dumps(sorted(written), indent=2) + "\n", encoding="utf-8")
+    manifest.write_text(json.dumps(sorted(written), indent=2) + "\n", encoding="utf-8", newline="\n")

@@ -78,14 +78,14 @@ def test_version_ordering_is_numeric_not_alphabetic():
 
 def test_write_version_touches_only_project_table(tmp_path):
     (tmp_path / ".changeset").mkdir()
-    (tmp_path / ".changeset/config.json").write_text(TOOL_CONFIG)
-    (tmp_path / "pyproject.toml").write_text(PYPROJECT.format(v="0.0.0"))
+    (tmp_path / ".changeset/config.json").write_text(TOOL_CONFIG, encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text(PYPROJECT.format(v="0.0.0"), encoding="utf-8")
 
     cfg = r.ReleaseConfig.load(tmp_path)
 
     VersionFile(tmp_path, cfg).write("0.1.0")
 
-    text = (tmp_path / "pyproject.toml").read_text()
+    text = (tmp_path / "pyproject.toml").read_text(encoding="utf-8")
 
     assert 'name = "demo"\nversion = "0.1.0"' in text
     assert '[tool.other]\nversion = "9.9.9"' in text
@@ -93,15 +93,15 @@ def test_write_version_touches_only_project_table(tmp_path):
 
 def test_write_version_in_font_yaml_keeps_comments_and_quotes(tmp_path):
     (tmp_path / ".changeset").mkdir()
-    (tmp_path / ".changeset/config.json").write_text(FONT_CONFIG)
+    (tmp_path / ".changeset/config.json").write_text(FONT_CONFIG, encoding="utf-8")
     (tmp_path / "sources").mkdir()
-    (tmp_path / "sources/font.yaml").write_text(FONT_YAML.format(v="1.000"))
+    (tmp_path / "sources/font.yaml").write_text(FONT_YAML.format(v="1.000"), encoding="utf-8")
 
     cfg = r.ReleaseConfig.load(tmp_path)
 
     VersionFile(tmp_path, cfg).write("1.001")
 
-    assert (tmp_path / "sources/font.yaml").read_text() == FONT_YAML.format(v="1.001")
+    assert (tmp_path / "sources/font.yaml").read_text(encoding="utf-8") == FONT_YAML.format(v="1.001")
     assert VersionFile(tmp_path, cfg).read() == "1.001"
 
 
@@ -110,34 +110,34 @@ def test_write_version_in_font_yaml_keeps_comments_and_quotes(tmp_path):
 
 def test_parse_changeset_variants(tmp_path):
     (tmp_path / ".changeset").mkdir()
-    (tmp_path / ".changeset/config.json").write_text(TOOL_CONFIG)
+    (tmp_path / ".changeset/config.json").write_text(TOOL_CONFIG, encoding="utf-8")
 
     cfg = r.ReleaseConfig.load(tmp_path)
     p = tmp_path / ".changeset/a.md"
 
-    p.write_text(cs("minor", "Line one.\n\nLine two."))
+    p.write_text(cs("minor", "Line one.\n\nLine two."), encoding="utf-8")
 
     parsed = r.ChangesetStore(tmp_path, cfg).parse(p)
 
     assert (parsed.bump, parsed.summary) == ("minor", "Line one.\n\nLine two.")
 
-    p.write_text(cs(None))
+    p.write_text(cs(None), encoding="utf-8")
 
     assert r.ChangesetStore(tmp_path, cfg).parse(p).empty
 
-    p.write_text(cs("huge"))
+    p.write_text(cs("huge"), encoding="utf-8")
     with pytest.raises(r.ReleaseError):
         r.ChangesetStore(tmp_path, cfg).parse(p)
 
-    p.write_text(cs("minor", name="other"))
+    p.write_text(cs("minor", name="other"), encoding="utf-8")
     with pytest.raises(r.ReleaseError):
         r.ChangesetStore(tmp_path, cfg).parse(p)
 
-    p.write_text(cs("minor", summary=""))
+    p.write_text(cs("minor", summary=""), encoding="utf-8")
     with pytest.raises(r.ReleaseError):
         r.ChangesetStore(tmp_path, cfg).parse(p)
 
-    p.write_text("no front matter\n")
+    p.write_text("no front matter\n", encoding="utf-8")
     with pytest.raises(r.ReleaseError):
         r.ChangesetStore(tmp_path, cfg).parse(p)
 
@@ -146,12 +146,12 @@ def test_changesets_compatible_with_js_changesets_format(tmp_path):
     """Files written by @changesets/cli (single quotes allowed) must parse too."""
 
     (tmp_path / ".changeset").mkdir()
-    (tmp_path / ".changeset/config.json").write_text(TOOL_CONFIG)
+    (tmp_path / ".changeset/config.json").write_text(TOOL_CONFIG, encoding="utf-8")
 
     cfg = r.ReleaseConfig.load(tmp_path)
     p = tmp_path / ".changeset/b.md"
 
-    p.write_text("---\n'demo': patch\n---\n\nFix.\n")
+    p.write_text("---\n'demo': patch\n---\n\nFix.\n", encoding="utf-8")
 
     assert r.ChangesetStore(tmp_path, cfg).parse(p).bump == "patch"
 
@@ -175,7 +175,7 @@ def test_apply_version_consumes_changesets_and_writes_changelog(git_repo):
     assert VersionFile(root, cfg).read() == "0.1.0"
     assert sorted(p.name for p in (root / ".changeset").iterdir()) == ["README.md", "config.json"]
 
-    log = (root / "CHANGELOG.md").read_text()
+    log = (root / "CHANGELOG.md").read_text(encoding="utf-8")
 
     assert log.startswith("# demo\n\n## 0.1.0\n\n### Minor Changes\n")
     assert "Add a feature.\n  Second line." in log
@@ -188,11 +188,11 @@ def test_second_release_is_prepended(git_repo):
     cfg = r.ReleaseConfig.load(root)
 
     r.ReleaseService(root, cfg).apply_version()
-    (root / ".changeset/z.md").write_text(cs("patch", "Second."))
+    (root / ".changeset/z.md").write_text(cs("patch", "Second."), encoding="utf-8")
 
     assert r.ReleaseService(root, cfg).apply_version() == "0.1.1"
 
-    log = (root / "CHANGELOG.md").read_text()
+    log = (root / "CHANGELOG.md").read_text(encoding="utf-8")
 
     assert log.index("## 0.1.1") < log.index("## 0.1.0")
     assert section_of(log, "0.1.0").startswith("### Minor Changes")
@@ -229,19 +229,19 @@ def test_font_scheme_end_to_end(git_repo):
 
     assert r.ReleaseService(root, cfg).apply_version() == "1.000"
 
-    (root / ".changeset/fix.md").write_text('---\n"demo-font": patch\n---\n\nTweak spacing.\n')
+    (root / ".changeset/fix.md").write_text('---\n"demo-font": patch\n---\n\nTweak spacing.\n', encoding="utf-8")
 
     assert r.ReleaseService(root, cfg).apply_version() == "1.001"
-    assert "### Minor Changes" in (root / "CHANGELOG.md").read_text()  # patch is filed under Minor
+    assert "### Minor Changes" in (root / "CHANGELOG.md").read_text(encoding="utf-8")  # patch is filed under Minor
 
 
 def test_changelog_records_the_commit_that_added_the_changeset(git_repo):
     root = tool_repo(git_repo)
-    (root / ".changeset/a.md").write_text(cs("minor", "Add a feature."))
+    (root / ".changeset/a.md").write_text(cs("minor", "Add a feature."), encoding="utf-8")
     commit_all(root, "add changeset")
     short = git(root, "rev-parse", "--short", "HEAD").strip()
     r.ReleaseService(root).apply_version()
-    assert f"- {short[:5]}" in (root / "CHANGELOG.md").read_text()
+    assert f"- {short[:5]}" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 # gates
@@ -291,17 +291,17 @@ def test_check_pr_requires_changeset_for_relevant_files(git_repo):
     cfg = r.ReleaseConfig.load(root)
 
     git(root, "checkout", "-q", "-b", "feature")
-    (root / "docs.md").write_text("docs\n")
+    (root / "docs.md").write_text("docs\n", encoding="utf-8")
     commit_all(root, "docs")
 
     assert r.ReleaseService(root, cfg).check_pull_request("dev") is None
 
-    (root / "src/demo.py").write_text("x = 2\n")
+    (root / "src/demo.py").write_text("x = 2\n", encoding="utf-8")
     commit_all(root, "code")
 
     assert "adds no changeset" in (r.ReleaseService(root, cfg).check_pull_request("dev") or "")
 
-    (root / ".changeset/ok.md").write_text(cs(None))
+    (root / ".changeset/ok.md").write_text(cs(None), encoding="utf-8")
     commit_all(root, "empty changeset")
 
     assert r.ReleaseService(root, cfg).check_pull_request("dev") is None
@@ -324,7 +324,7 @@ def test_cli_add_status_notes(git_repo, capsys):
     root = tool_repo(git_repo)
 
     assert main(["-C", str(root), "release", "add", "--bump", "minor", "-m", "Shiny.", "--name", "shiny"]) == 0
-    assert (root / ".changeset/shiny.md").read_text() == '---\n"demo": minor\n---\n\nShiny.\n'
+    assert (root / ".changeset/shiny.md").read_text(encoding="utf-8") == '---\n"demo": minor\n---\n\nShiny.\n'
     assert main(["-C", str(root), "release", "add", "--empty", "--name", "nothing"]) == 0
 
     capsys.readouterr()

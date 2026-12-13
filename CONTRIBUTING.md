@@ -13,6 +13,20 @@ to preserve consistency and long-term vision.
 All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).<br />
 Please be respectful, constructive, and professional in all interactions.
 
+## Getting Started
+
+With [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
+
+```sh
+git clone https://github.com/OctalMesh/OctalFont
+cd OctalFont
+uv run poe setup      # download the font repositories
+uv run poe check      # lint, format, types, tests
+```
+
+The [Development Guide](docs/development.md) covers building fonts, testing an
+unreleased CLI and working with the font submodules.
+
 ## How to Contribute
 
 You can contribute in the following ways:
@@ -68,9 +82,10 @@ Please ensure that:
 - The project builds successfully
 - `uv run poe check` passes (lint, format, types, tests); `uv run poe fix`
   autofixes style
-- A **changeset** is included: run `octalfont release add` (or
-  `octalfont release add --empty` for docs, CI and test-only changes). Do not
-  edit versions or `CHANGELOG.md` by hand, see [RELEASING.md](RELEASING.md)
+- A **changeset** is included: run `uv run octalfont release add` (or
+  `uv run octalfont release add --empty` for docs, CI and test-only changes).
+  Do not edit versions or `CHANGELOG.md` by hand, see
+  [RELEASING.md](RELEASING.md)
 - The pull request title follows `type(scope): summary`, for example
   `fix(build): keep the glyph order stable` (types: `feat`, `fix`, `docs`,
   `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`)

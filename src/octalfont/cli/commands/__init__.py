@@ -5,6 +5,7 @@ from .base import Command
 from .build import BuildCommand
 from .check import CheckCommand
 from .distribute import NpmCommand, PackageCommand
+from .doctor import DoctorCommand
 from .postprocess import PostprocessCommand
 from .release import ReleaseCommand
 from .sources import SourcesCommand
@@ -18,6 +19,7 @@ COMMANDS: tuple[Command, ...] = (
     NpmCommand(),
     AssetsCommand(),
     ReleaseCommand(),
+    DoctorCommand(),
 )
 
 __all__ = ["COMMANDS", "Command"]

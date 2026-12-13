@@ -98,6 +98,6 @@ def write_gftools_config(cfg: FontConfig, designspace: Path) -> Path:
         **cfg.build,
     }
     path = cfg.sources / "config.yaml"
-    path.write_text(_GENERATED_HEADER + yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
+    path.write_text(_GENERATED_HEADER + yaml.safe_dump(config, sort_keys=False), encoding="utf-8", newline="\n")
 
     return path

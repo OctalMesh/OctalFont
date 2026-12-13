@@ -33,7 +33,9 @@ class Git:
             ReleaseError: If git is missing or the command fails.
         """
         try:
-            result = subprocess.run(["git", *args], cwd=self.root, capture_output=True, text=True, check=False)
+            result = subprocess.run(
+                ["git", *args], cwd=self.root, capture_output=True, encoding="utf-8", errors="replace", check=False
+            )
         except FileNotFoundError as exc:  # pragma: no cover - git is always present in CI
             raise ReleaseError("git is required for this command") from exc
 

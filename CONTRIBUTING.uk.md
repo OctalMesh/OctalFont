@@ -14,6 +14,28 @@ OctalFont - це курований шрифтовий проєкт. Ключо�
 Будь ласка, залишайтеся ввічливими, конструктивними та професійними у всіх
 взаємодіях.
 
+## Початок роботи
+
+Потрібні лише [Git](https://git-scm.com) та [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```sh
+git clone https://github.com/OctalMesh/OctalFont
+cd OctalFont
+uv run poe setup      # завантажити репозиторії шрифтів
+uv run poe check      # лінт, формат, типи, тести
+```
+
+| Команда | Що робить |
+|---|---|
+| `uv run poe` | список усіх задач |
+| `uv run poe fix` | автовиправлення та форматування |
+| `uv run poe build titan` | зібрати шрифт (на macOS і Linux потрібна cairo) |
+| `uv run poe font titan check` | перевірити гліфи та метрики |
+| `uv run poe dev-install` | встановити свою версію CLI як команду `octalfont` |
+| `uv run poe dev-uninstall` | прибрати її |
+
+Докладно (англійською): [Development Guide](docs/development.md).
+
 ## Як зробити внесок
 
 Ви можете зробити внесок кількома способами:
@@ -70,9 +92,10 @@ Pull request’и, що стосуються коду (скрипти збірк
 - Проєкт успішно збирається
 - `uv run poe check` проходить (лінт, формат, типи, тести); `uv run poe fix`
   виправляє стиль автоматично
-- Додано **changeset**: виконайте `octalfont release add` (або
-  `octalfont release add --empty` для документації, CI та змін лише в тестах).
-  Не редагуйте версії чи `CHANGELOG.md` вручну, див. [RELEASING.md](RELEASING.md)
+- Додано **changeset**: виконайте `uv run octalfont release add` (або
+  `uv run octalfont release add --empty` для документації, CI та змін лише в
+  тестах). Не редагуйте версії чи `CHANGELOG.md` вручну, див.
+  [RELEASING.md](RELEASING.md)
 - Назва pull request’а має формат `type(scope): summary`, наприклад
   `fix(build): keep the glyph order stable` (типи: `feat`, `fix`, `docs`,
   `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`)
