@@ -1,7 +1,7 @@
 from fontTools.misc.transform import Transform
 from fontTools.pens.boundsPen import BoundsPen
 
-from octalfont.svg import draw_svg, parse_transform
+from octalfont.sources.svg import draw_svg, parse_transform
 
 
 def _bounds(tmp_path, body, viewbox="0 0 1000 1000"):

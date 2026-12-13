@@ -15,6 +15,7 @@ authors = [
   { name = "OctalMesh", email = "contact@octalmesh.com" },
 ]
 dependencies = [
+  "rich>=13",
   "fonttools[ufo]>=4.50",
   "ufoLib2>=0.17",
   "pyyaml>=6.0",
@@ -65,11 +66,19 @@ select = [
   "C4",           # comprehensions
   "PTH",          # pathlib over os.path
   "RUF",          # Ruff's own rules
+  "D",            # docstrings
+  "PLR2004",      # magic numbers
+]
+ignore = [
+  "D105",  # magic methods
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["E501"]  # inline fixtures
-"src/octalfont/web.py" = ["E501"]  # README template of the npm package
+"tests/**" = ["E501", "D", "PLR2004"]  # inline fixtures and expected values
+"src/octalfont/web/readme.py" = ["E501"]  # README template of the npm package
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ruff.lint.pep8-naming]
 # fontTools pen protocol

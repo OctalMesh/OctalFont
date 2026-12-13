@@ -4,10 +4,11 @@ import zipfile
 from pathlib import Path
 
 import pytest
+import ufoLib2
 
-from octalfont.check import check_legal
+from octalfont.check import CheckContext, Finding, LegalCheck
 from octalfont.config import load_config
-from octalfont.package import make_archive
+from octalfont.publish import make_archive
 
 FONT_YAML = """family: Demo Font
 version: "1.002"
@@ -28,6 +29,10 @@ def font_repo(tmp_path: Path) -> Path:
     (tmp_path / "requirements.txt").write_text("octalfont\n")
 
     return tmp_path
+
+
+def check_legal(cfg) -> list[Finding]:
+    return LegalCheck().run(CheckContext(cfg, ufoLib2.Font()))
 
 
 def levels(root: Path) -> dict[str, str]:

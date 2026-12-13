@@ -13,6 +13,7 @@ sections below to navigate.
 | [**Releasing**](../RELEASING.md)                            | Changesets, release pull requests, tags and GitHub Releases      |
 | [**Design / Overview**](design/README.md)                   | Design philosophy, geometric constraints, and visual goals       |
 | [**Design / Sketches**](design/sketches/README.md)          | The sketchbook-to-font design workflow                           |
+| [**Technical / Architecture**](technical/architecture.md)   | Layers of the tool's code and where new things go                |
 | [**Technical / Metrics**](technical/metrics.md)             | UPM, vertical metrics, and the checks that guard them            |
 | [**Technical / Axes**](technical/axes.md)                   | Weight axis definition and variable-font roadmap                 |
 | [**Technical / Build**](technical/build.md)                 | How to install the tool and build a font                         |
@@ -38,6 +39,7 @@ sections below to navigate.
 
 ## Technical
 
+- [Architecture](technical/architecture.md)
 - [Metrics](technical/metrics.md)
 - [Axes](technical/axes.md)
 - [Building the Fonts](technical/build.md)

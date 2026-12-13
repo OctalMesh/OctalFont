@@ -4,8 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from octalfont.assets import build_assets
-from octalfont.config import ConfigError, SvgSettings, load_config
+from octalfont.assets import AssetExporter
+from octalfont.config import SvgSettings, load_config
+from octalfont.errors import ConfigError
 
 YAML = """
 family: Demo
@@ -50,7 +51,7 @@ def test_frames_and_cleanup(project: Path):
     keep.parent.mkdir(parents=True)
     keep.write_bytes(b"hand made")
 
-    build_assets(load_config(project))
+    AssetExporter(load_config(project)).export()
 
     def alpha_box(rel):
         return Image.open(project / "assets" / "png" / rel).convert("RGBA").getchannel("A").getbbox()
@@ -61,7 +62,7 @@ def test_frames_and_cleanup(project: Path):
     assert 'viewBox="0 0 1000 1200"' in (project / "assets/svg/uppercase/B.svg").read_text()
 
     (project / "sources/svg/lowercase/a.svg").unlink()
-    build_assets(load_config(project))
+    AssetExporter(load_config(project)).export()
 
     assert not (project / "assets/png/lowercase/a.png").exists()
     assert keep.exists()
@@ -72,4 +73,4 @@ def test_unknown_key_is_rejected(project: Path):
     path.write_text(YAML.replace("size: 100", "sise: 100"), encoding="utf-8")
 
     with pytest.raises(ConfigError, match="sise"):
-        build_assets(load_config(project))
+        AssetExporter(load_config(project)).export()

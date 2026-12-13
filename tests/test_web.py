@@ -11,6 +11,7 @@ from fontTools.ttLib.tables._f_v_a_r import Axis
 
 from octalfont import web
 from octalfont.config import load_config
+from octalfont.errors import WebError
 
 FONT_YAML = """family: Demo Font
 version: "1.012"
@@ -86,7 +87,7 @@ def test_package_name_defaults_and_override(repo):
 
     (repo / "sources/font.yaml").write_text(FONT_YAML + "npm: {name: 'Bad Name'}\n")
 
-    with pytest.raises(web.WebError):
+    with pytest.raises(WebError):
         web.package_name(load_config(repo))
 
 
@@ -165,7 +166,7 @@ def test_requires_fonts_and_license(repo):
 
     (repo / "OFL.txt").unlink()
 
-    with pytest.raises(web.WebError, match=r"OFL\.txt"):
+    with pytest.raises(WebError, match=r"OFL\.txt"):
         web.build_package(cfg, repo / "dist")
 
     empty = repo / "fonts"
@@ -173,14 +174,14 @@ def test_requires_fonts_and_license(repo):
     for p in sorted(empty.rglob("*.ttf")):
         p.unlink()
 
-    with pytest.raises(web.WebError, match="no built fonts"):
+    with pytest.raises(WebError, match="no built fonts"):
         web.build_package(cfg, repo / "dist")
 
 
 def test_duplicate_faces_are_rejected(repo):
     make_ttf(repo / "fonts/ttf/DemoFont-Other.ttf", 400)
 
-    with pytest.raises(web.WebError, match="same CSS face"):
+    with pytest.raises(WebError, match="same CSS face"):
         web.build_package(load_config(repo), repo / "dist")
 
 
