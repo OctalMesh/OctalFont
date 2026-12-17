@@ -24,7 +24,7 @@ uv run poe setup      # download the font repositories
 uv run poe check      # lint, format, types, tests
 ```
 
-The [Development Guide](docs/development.md) covers building fonts, testing an
+The [Development Guide](development.md) covers building fonts, testing an
 unreleased CLI and working with the font submodules.
 
 ## How to Contribute
@@ -84,7 +84,7 @@ Please ensure that:
   autofixes style
 - A **changeset** is included: run `uv run octalfont release add` (or
   `uv run octalfont release add --empty` for docs, CI and test-only changes).
-  Do not edit versions or `CHANGELOG.md` by hand, see
+  Do not edit versions or `../CHANGELOG.md` by hand, see
   [RELEASING.md](RELEASING.md)
 - The pull request title follows `type(scope): summary`, for example
   `fix(build): keep the glyph order stable` (types: `feat`, `fix`, `docs`,
@@ -117,7 +117,7 @@ consistency.
 - Font files are licensed under the SIL Open Font License (OFL), in each font
   repository
 - Source code, scripts, and tooling in this repository are licensed under the
-  [MIT License](LICENSE.md)
+  [MIT License](../LICENSE.md)
 
 By contributing, you agree that your contribution will be licensed under the
 same license applicable to the part of the project you are contributing to.

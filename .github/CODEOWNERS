@@ -24,16 +24,17 @@ README.md @OctalMesh/atelier @OctalMesh/development
 /assets/ @OctalMesh/atelier
 
 # Tooling, tests and release automation
-/src/             @OctalMesh/development
-/tests/           @OctalMesh/development
-/.changeset/      @OctalMesh/development
-pyproject.toml    @OctalMesh/development
-RELEASING.md      @OctalMesh/development
-CHANGELOG.md      @OctalMesh/development
+/src/                  @OctalMesh/development
+/tests/                @OctalMesh/development
+/.changeset/           @OctalMesh/development
+pyproject.toml         @OctalMesh/development
+CHANGELOG.md           @OctalMesh/development
+/docs/**/RELEASING.md  @OctalMesh/development
 
 # Policies, contribution, and licensing
-CODE_OF_CONDUCT*.md @OctalMesh/core
-CONTRIBUTING*.md    @OctalMesh/core
-LICENSE*.md         @OctalMesh/core
-SECURITY*.md        @OctalMesh/core
-SUPPORT*.md         @OctalMesh/core
+LICENSE*.md                  @OctalMesh/core
+/docs/**/ACCESSIBILITY.md    @OctalMesh/core
+/docs/**/CODE_OF_CONDUCT.md  @OctalMesh/core
+/docs/**/CONTRIBUTING.md     @OctalMesh/core
+/docs/**/SECURITY.md         @OctalMesh/core
+/docs/**/SUPPORT.md          @OctalMesh/core

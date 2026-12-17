@@ -59,7 +59,7 @@ not already in `AUTHORS.txt`. An empty placeholder is flagged by `octalfont chec
 
 - [Index](README.md)
 - [Licensing](licensing.md)
-- [Releasing](../RELEASING.md)
+- [Releasing](RELEASING.md)
 
 ## Design
 

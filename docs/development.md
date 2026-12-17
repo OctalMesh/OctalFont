@@ -116,8 +116,8 @@ uv run poe check
 uv run octalfont release add    # or `release add --empty` for docs and CI only
 ```
 
-Pull requests target `dev`. See [CONTRIBUTING.md](../CONTRIBUTING.md) and
-[RELEASING.md](../RELEASING.md).
+Pull requests target `dev`. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[RELEASING.md](RELEASING.md).
 
 ## Troubleshooting
 

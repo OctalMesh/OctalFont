@@ -16,12 +16,12 @@ a bot-maintained **release pull request** ships it, and a deliberate click on
 |                  | OctalFont (the tool)      | Font repositories                                               |
 |------------------|---------------------------|-----------------------------------------------------------------|
 | Version scheme   | SemVer `X.Y.Z`            | `MAJOR.MINOR` with a three-digit minor, `1.001`                 |
-| Version lives in | `pyproject.toml`          | `sources/font.yaml`                                             |
+| Version lives in | `../pyproject.toml`          | `sources/font.yaml`                                             |
 | Tag              | `v0.1.0`                  | `v1.001`                                                        |
 | Bump levels      | `patch`, `minor`, `major` | `minor` (`patch` is an alias), `major`                          |
 | Release asset    | wheel + sdist             | `<Family>-v1.001.zip` (Google Fonts layout) and the npm tarball |
 | Registry         | git tag, optional PyPI    | npm: `@octalmesh/octal-titan` (opt-in)                          |
-| Changelog        | `CHANGELOG.md`            | `CHANGELOG.md`                                                  |
+| Changelog        | `../CHANGELOG.md`            | `../CHANGELOG.md`                                                  |
 
 Branches:
 
@@ -114,13 +114,13 @@ Status.
 left alone (use the project's *Auto-archive* workflow for those).
 
 - **Size** is recomputed on every update from the changed lines: up to 50 is
-  `Size: Small`, up to 300 `Size: Medium`, more `Size: Large`. `CHANGELOG.md`,
+  `Size: Small`, up to 300 `Size: Medium`, more `Size: Large`. `../CHANGELOG.md`,
   changesets, lock files and `*.ufo/` are not counted.
 - **Priority** gets a default from the type (table above) only while the field
   is empty, so a value you set by hand is never overwritten.
 - **Labels** come from the title type; changing the type in the title swaps the
   label. The labels drive the grouping of the generated release notes
-  (`.github/release.yaml`).
+  (`../.github/release.yaml`).
 
 ### The release pull request checklist
 
@@ -158,7 +158,7 @@ workflow references (Dependabot opens a pull request for the references).
 
 Each font release produces three things from the same build:
 
-- the upstream archive `<Family>-vX.YYY.zip` (`fonts/`, `OFL.txt`,
+- the upstream archive `<Family>-vX.YYY.zip` (`../fonts`, `OFL.txt`,
   `AUTHORS.txt`, `CONTRIBUTORS.txt`, `README.md`);
 - an **npm package** `@octalmesh/<family-slug>` (`octalfont npm`) for
   self-hosting: WOFF2 files split by script (latin, cyrillic, vietnamese),

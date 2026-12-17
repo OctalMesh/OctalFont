@@ -139,7 +139,7 @@ removes colours.
 
 - [Index](../README.md)
 - [Licensing](../licensing.md)
-- [Releasing](../../RELEASING.md)
+- [Releasing](../RELEASING.md)
 
 ## Design
 

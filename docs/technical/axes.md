@@ -31,7 +31,7 @@ The designspace and the `gftools` configuration are **generated**; never edit th
 
 - [Index](../README.md)
 - [Licensing](../licensing.md)
-- [Releasing](../../RELEASING.md)
+- [Releasing](../RELEASING.md)
 
 ## Design
 

@@ -10,7 +10,7 @@ sections below to navigate.
 | Section                                                     | Description                                                      |
 |-------------------------------------------------------------|------------------------------------------------------------------|
 | [**Licensing**](licensing.md)                               | MIT (tool) and OFL (fonts) licensing explained                   |
-| [**Releasing**](../RELEASING.md)                            | Changesets, release pull requests, tags and GitHub Releases      |
+| [**Releasing**](RELEASING.md)                            | Changesets, release pull requests, tags and GitHub Releases      |
 | [**Design / Overview**](design/README.md)                   | Design philosophy, geometric constraints, and visual goals       |
 | [**Design / Sketches**](design/sketches/README.md)          | The sketchbook-to-font design workflow                           |
 | [**Development Guide**](development.md)                     | Set up, run, build and try unreleased changes                    |
@@ -31,7 +31,7 @@ sections below to navigate.
 
 - [Index](README.md)
 - [Licensing](licensing.md)
-- [Releasing](../RELEASING.md)
+- [Releasing](RELEASING.md)
 
 ## Design
 

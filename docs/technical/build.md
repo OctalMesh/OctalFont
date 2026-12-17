@@ -62,7 +62,7 @@ uv run octalfont -C fonts/titan check
 | `octalfont npm`              | builds the npm package (`dist/npm/<slug>/`: WOFF2 per script, CSS, `package.json`) |
 | `octalfont postprocess FILE` | adds the `meta` table to an already built TTF                                      |
 | `octalfont doctor`           | which `octalfont` runs and what the environment lacks                              |
-| `octalfont release ...`      | changesets, versioning and release gates, see [RELEASING.md](../../RELEASING.md)   |
+| `octalfont release ...`      | changesets, versioning and release gates, see [RELEASING.md](../RELEASING.md)   |
 
 `check` exits with a non-zero status only on `FAIL`; `WARN` lines are advisory.
 
@@ -122,7 +122,7 @@ SOURCE_DATE_EPOCH=0 octalfont build
 
 - [Index](../README.md)
 - [Licensing](../licensing.md)
-- [Releasing](../../RELEASING.md)
+- [Releasing](../RELEASING.md)
 
 ## Design
 

@@ -50,15 +50,15 @@
   -->
   <h6>
     <br />
-    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a rel="noopener noreferrer" href="docs/CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
-    <a rel="noopener noreferrer" href="CONTRIBUTING.md">Contributing</a>
+    <a rel="noopener noreferrer" href="docs/CONTRIBUTING.md">Contributing</a>
     ·
-    <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
+    <a rel="noopener noreferrer" href="docs/SUPPORT.md">Support</a>
     ·
-    <a rel="noopener noreferrer" href="SECURITY.md">Security</a>
+    <a rel="noopener noreferrer" href="docs/SECURITY.md">Security</a>
     ·
-    <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
+    <a rel="noopener noreferrer" href="docs/RELEASING.md">Releasing</a>
     ·
     <a rel="noopener noreferrer" href="LICENSE.md">License MIT</a>
     <br />
@@ -192,7 +192,7 @@ is a plain redistribution under the OFL: names, metadata and the license file
 are unchanged, and upstream layout (`fonts/`, `OFL.txt`, the release archive)
 stays the source of truth.
 
-How packages are built and published: [RELEASING.md](RELEASING.md).
+How packages are built and published: [RELEASING.md](docs/RELEASING.md).
 
 <div align="center">
   <h2>Repository Layout</h2>
@@ -227,7 +227,7 @@ uv run poe dev-install            # try your version as a global `octalfont` com
 
 Pull requests target `dev` and carry a **changeset**; the rest of the release is
 automated by the `octal-automation` GitHub App. Read
-[CONTRIBUTING.md](CONTRIBUTING.md) before you start.
+[CONTRIBUTING.md](docs/CONTRIBUTING.md) before you start.
 
 <div align="center">
   <h2>Releases</h2>
@@ -242,7 +242,7 @@ automated by the `octal-automation` GitHub App. Read
     when a maintainer publishes the draft GitHub Release. The wheel and sdist of
     the tool, and the font archives, are attached to the Releases with a
     build-provenance attestation. The whole flow is described in
-    <a rel="noopener noreferrer" href="RELEASING.md">RELEASING.md</a>.
+    <a rel="noopener noreferrer" href="docs/RELEASING.md">RELEASING.md</a>.
   </p>
 </div>
 
