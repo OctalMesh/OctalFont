@@ -3,11 +3,11 @@ description: "Create a report about something that is not working"
 title: "[Bug]: "
 labels: [ "Bug" ]
 type: "Bug"
-projects: [ "OctalMesh/6" ]
+projects: [ "octalmesh/6" ]
 body:
   - type: markdown
     attributes:
-      value: "Your issue may have already been reported before, so please check for existing issues [here](https://github.com/OctalMesh/OctalFont/issues?q=label%3ABug) before reporting any bugs."
+      value: "Your issue may have already been reported before, so please check for existing issues [here](https://github.com/octalmesh/octalfont/issues?q=label%3ABug) before reporting any bugs."
 
   - type: input
     attributes:

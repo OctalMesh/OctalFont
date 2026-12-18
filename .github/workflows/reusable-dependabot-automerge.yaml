@@ -7,7 +7,7 @@
 #                                                                              #
 # Auto-merge only queues the merge: GitHub performs it once every REQUIRED     #
 # check is green, so it is exactly as safe as the branch protection of dev.    #
-# Updates of OctalMesh/OctalFont itself are never merged automatically: in a   #
+# Updates of 'octalmesh/octalfont' itself are never merged automatically: in a #
 # font repository the workflow ref moves together with the octalfont pin.      #
 # Dependency updates need no changeset and never produce a release on their    #
 # own; they ship with the next release.                                        #
@@ -43,7 +43,7 @@ on:
       exclude-dependencies:
         description: "Dependencies starting with this are never auto-merged"
         type: string
-        default: "OctalMesh/OctalFont"
+        default: "octalmesh/octalfont"
 
 permissions:
   contents: "read"

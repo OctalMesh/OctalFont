@@ -28,8 +28,8 @@
 # Project fields it expects (names and options must match exactly; a missing   #
 # one is skipped with a warning, it never fails the run):                      #
 #   Status    Backlog, To-Do, In Progress, Staging, Released                   #
-#   Priority  Priority: High, Priority: Medium, Priority: Low                  #
-#   Size      Size: Large, Size: Medium, Size: Small                           #
+#   Priority  High, Medium, Low                                                #
+#   Size      Large, Medium, Small                                             #
 # ============================================================================ #
 
 name: "Reusable: Project Sync"
@@ -40,7 +40,7 @@ on:
       project-owner:
         description: "Organization that owns the project"
         type: string
-        default: "OctalMesh"
+        default: "octalmesh"
 
       project-number:
         type: number
