@@ -80,7 +80,7 @@ def rewrite_target(target: str, source: Path, root: Path, repo: str, branch: str
 
 
 def convert(text: str, source: Path, root: Path, repo: str, branch: str, pages: dict[Path, str]) -> str:
-    """Rewrite every relative link of a Markdown page and add the generated note.
+    """Rewrite every relative link of a Markdown page.
 
     Args:
         text: Markdown of the source page.
@@ -101,13 +101,7 @@ def convert(text: str, source: Path, root: Path, repo: str, branch: str, pages: 
         return f'{match.group(1)}="{rewrite_target(match.group(2), source, root, repo, branch, pages)}"'
 
     text = HTML_ATTRIBUTE.sub(html, MARKDOWN_LINK.sub(markdown, text))
-    edit = f"https://github.com/{repo}/blob/{branch}/{source.as_posix()}"
-    note = (
-        f"> [!NOTE]\n> Generated from [`{source.as_posix()}`]({edit}). "
-        "Edit it there; changes made here are overwritten.\n\n"
-    )
-
-    return note + text
+    return text
 
 
 def sidebar(pages: dict[Path, str]) -> str:
