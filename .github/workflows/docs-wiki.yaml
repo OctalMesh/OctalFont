@@ -1,0 +1,98 @@
+# ============================================================================ #
+#                              Documentation Wiki                              #
+# ============================================================================ #
+# Mirrors the docs/ folder into the GitHub Wiki on every push to release, so   #
+# the documentation is reachable from the "Wiki" tab with a sidebar. docs/ is  #
+# the source of truth: the Wiki is overwritten on each run, and every page     #
+# says so.                                                                     #
+#                                                                              #
+# Skip tags (anywhere in commit message or PR title):                          #
+#   [ci-skip]   - skips all workflows                                          #
+#   [wiki-skip] - skips this workflow only                                     #
+# ============================================================================ #
+
+name: "Docs: Wiki"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["release"]
+    paths:
+      - "docs/**"
+      - ".github/scripts/wiki_sync.py"
+      - ".github/workflows/docs-wiki.yaml"
+
+concurrency:
+  group: "wiki-${{ github.workflow }}"
+  cancel-in-progress: false
+
+permissions:
+  contents: "read"
+
+jobs:
+  # Check if the commit message / PR title contains skip tags
+  check:
+    name: "Skip Check"
+    runs-on: "ubuntu-latest"
+    outputs:
+      should_skip: ${{ steps.belay.outputs.issued }}
+
+    steps:
+      - name: "Run: Check skip tags"
+        id: "belay"
+        uses: octalmesh/belay-action@v1
+        with:
+          signal_tags: "[ci-skip],[wiki-skip]"
+
+  # Convert docs/ and push the result to the Wiki repository
+  sync:
+    name: "Sync"
+    needs: "check"
+    if: needs.check.outputs.should_skip != 'true'
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 5
+
+    steps:
+      - name: "Setup: GitHub App token"
+        id: "app"
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID || vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
+      - name: "Setup: Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Setup: Clone the Wiki"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.wiki.git" wiki; then
+            echo "::error title=Wiki is not ready::Enable Wikis in the repository settings and create the first page once."
+            exit 1
+          fi
+
+      - name: "Run: Convert docs/ to Wiki pages"
+        env:
+          REPO: ${{ github.repository }}
+        run: python3 .github/scripts/wiki_sync.py . wiki "${REPO}" release
+
+      - name: "Run: Push changes"
+        working-directory: "wiki"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          ID=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${ID}+${SLUG}[bot]@users.noreply.github.com"
+          git add --all
+
+          if git diff --cached --quiet; then
+            echo "Wiki is already up to date."
+            exit 0
+          fi
+
+          git commit --message "docs: sync from ${GITHUB_SHA::7}"
+          git push
