@@ -1,5 +1,23 @@
 <!--suppress HtmlDeprecatedAttribute -->
-<h1 align="center">Contributing to OctalFont</h1>
+<h1 align="center">Contributing</h1>
+
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+    ·
+    <a rel="noopener noreferrer" href="SECURITY.md">Security Policy</a>
+    ·
+    <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
+    ·
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
+  </h6>
+</div>
 
 Thank you for your interest in **OctalFont**.
 
@@ -18,8 +36,8 @@ Please be respectful, constructive, and professional in all interactions.
 With [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
 
 ```sh
-git clone https://github.com/OctalMesh/OctalFont
-cd OctalFont
+git clone https://github.com/octalmesh/octalfont
+cd octalfont
 uv run poe setup      # download the font repositories
 uv run poe check      # lint, format, types, tests
 ```

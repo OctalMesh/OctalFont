@@ -1,5 +1,21 @@
 <!--suppress HtmlDeprecatedAttribute -->
-<h1 align="center">Внесок в OctalFont</h1>
+<h1 align="center">Внесок</h1>
+
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Угода учасників - Кодекс поведінки</a>
+    ·
+    <a rel="noopener noreferrer" href="SECURITY.md">Політика безпеки</a>
+    ·
+    <a rel="noopener noreferrer" href="SUPPORT.md">Підтримка</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
+  </h6>
+</div>
 
 Дякуємо за ваш інтерес до **OctalFont**.
 
@@ -19,8 +35,8 @@ OctalFont - це курований шрифтовий проєкт. Ключо�
 Потрібні лише [Git](https://git-scm.com) та [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-git clone https://github.com/OctalMesh/OctalFont
-cd OctalFont
+git clone https://github.com/octalmesh/octalfont
+cd octalfont
 uv run poe setup      # завантажити репозиторії шрифтів
 uv run poe check      # лінт, формат, типи, тести
 ```

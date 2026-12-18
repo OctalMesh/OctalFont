@@ -1,5 +1,23 @@
-<!--suppress HtmlDeprecatedAttribute -->
-<h1 align="center">Releasing</h1>
+<!--suppress HtmlDeprecatedAttribute, HtmlUnknownTarget -->
+<h1 id="title" align="center">Releasing</h1>
+
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+    ·
+    <a rel="noopener noreferrer" href="CONTRIBUTING.md">Contributing</a>
+    ·
+    <a rel="noopener noreferrer" href="SECURITY.md">Security Policy</a>
+    ·
+    <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
+  </h6>
+</div>
 
 This document describes how OctalFont and the font repositories are versioned
 and released. The flow is the same everywhere: **changesets** decide the version,

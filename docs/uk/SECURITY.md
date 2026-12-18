@@ -1,6 +1,22 @@
 <!--suppress HtmlDeprecatedAttribute -->
 <h1 align="center">Політика безпеки</h1>
 
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Угода учасників - Кодекс поведінки</a>
+    ·
+    <a rel="noopener noreferrer" href="CONTRIBUTING.md">Внесок</a>
+    ·
+    <a rel="noopener noreferrer" href="SUPPORT.md">Підтримка</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
+  </h6>
+</div>
+
 ## Повідомлення про вразливість
 
 Якщо ви виявили вразливість безпеки, **не створюйте публічний issue,
