@@ -17,7 +17,7 @@ A font repository is described by three small files. Everything else in
 family: Octal Titan
 version: "1.000" # MAJOR.MINOR, three-digit minor; bumped by the release flow
 copyright_year: 2025
-repository: https://github.com/OctalMesh/octalfont-titan
+repository: https://github.com/octalmesh/octalfont-titan
 vendor_id: OCTM
 designer: Nykon Hrytsyshyn
 designer_url: https://nykon.me

@@ -21,9 +21,9 @@ Every font family is a separate repository and carries its own `OFL.txt`:
 
 | Family                                                          | License                                    |
 |-----------------------------------------------------------------|--------------------------------------------|
-| [Octal Titan](https://github.com/OctalMesh/octalfont-titan)     | [SIL OFL 1.1](https://openfontlicense.org) |
-| [Octal Cuprum](https://github.com/OctalMesh/octalfont-cuprum)   | [SIL OFL 1.1](https://openfontlicense.org) |
-| [Octal Mercury](https://github.com/OctalMesh/octalfont-mercury) | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Octal Titan](https://github.com/octalmesh/octalfont-titan)     | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Octal Cuprum](https://github.com/octalmesh/octalfont-cuprum)   | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Octal Mercury](https://github.com/octalmesh/octalfont-mercury) | [SIL OFL 1.1](https://openfontlicense.org) |
 
 Key terms of the OFL:
 
@@ -44,14 +44,15 @@ The families do **not** declare a Reserved Font Name. The copyright line of each
 `OFL.txt` follows the Google Fonts convention:
 
 ```text
-Copyright 2025 The Octal Titan Project Authors (https://github.com/OctalMesh/octalfont-titan)
+Copyright 2025 The Octal Titan Project Authors (https://github.com/octalmesh/octalfont-titan)
 ```
 
 ## Authors and contributors
 
 Each font repository lists copyright holders in `AUTHORS.txt` (required). A
-`CONTRIBUTORS.txt` is **optional**: add it only when there are contributors who are
-not already in `AUTHORS.txt`. An empty placeholder is flagged by `octalfont check`.
+`CONTRIBUTORS.txt` is **optional**: add it only when there are contributors who
+are not already in `AUTHORS.txt`. An empty placeholder is flagged by
+`octalfont check`.
 
 #
 

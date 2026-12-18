@@ -29,7 +29,9 @@ a bot-maintained **release pull request** ships it, and a deliberate click on
 > changeset and merge pull requests; you never edit versions, changelogs or tags
 > by hand.
 
-## Overview
+<div align="center">
+  <h2 id="overview">Overview</h2>
+</div>
 
 |                  | OctalFont (the tool)      | Font repositories                                               |
 |------------------|---------------------------|-----------------------------------------------------------------|
@@ -49,7 +51,9 @@ Branches:
 | `release-candidate` | Bot-owned, rebuilt on every push to `dev`. Never push to it.          |
 | `release`           | The last shipped state. Only the release pull request merges into it. |
 
-## How a release happens
+<div align="center">
+  <h2 id="how-a-release-happens">How a release happens</h2>
+</div>
 
 ```mermaid
 flowchart TD
@@ -60,6 +64,10 @@ flowchart TD
     D -->|"Releasing: Post-Release"| F["release merged back into dev"]
     E -->|"Maintainer clicks Publish"| G["Releasing: Publish"]
     G --> H["Assets attached + build provenance attested"]
+
+  classDef stage  filter:none, fill:#39363f1e, stroke:#3d444d, rx:16, ry:16
+
+  class A,B,C,D,E,F,G,H stage
 ```
 
 ### Which bump?
@@ -74,7 +82,9 @@ The highest level among the pending changesets wins.
 
 `0.x` follows the same rules: `major` from `0.4.2` gives `1.0.0`.
 
-## Workflows
+<div align="center">
+  <h2 id="workflows">Workflows</h2>
+</div>
 
 | Workflow                                             | Trigger                                        | Result                                                                                    |
 |------------------------------------------------------|------------------------------------------------|-------------------------------------------------------------------------------------------|
@@ -95,7 +105,9 @@ Skip tags work in commit messages and pull request titles: `[ci-skip]` skips
 every CI workflow, `[test-skip]`, `[build-skip]`, `[quality-skip]` and
 `[ql-skip]` skip one. Release workflows ignore them.
 
-## Pull requests and the project board
+<div align="center">
+  <h2 id="pull-requests-and-the-project-board">Pull requests and the project board</h2>
+</div>
 
 ### Pull request titles
 
@@ -153,16 +165,18 @@ its ruleset to enforce it.
 Pull requests into `dev` that only contain semver **patch** updates (checked
 per dependency, also for groups) get auto-merge enabled and merge once the
 required checks pass. Minor and major updates wait for a human, and so do
-updates of the `OctalMesh/OctalFont` workflow reference itself (input
+updates of the `octalmesh/octalfont` workflow reference itself (input
 `exclude-dependencies`): in a font repository it must move together with the
 `octalfont` pin. Dependency updates need no changeset and never release on their
 own; they ship with the next release.
 
-## Where the tool is distributed
+<div align="center">
+  <h2 id="where-the-tool-is-distributed">Where the tool is distributed</h2>
+</div>
 
 - **GitHub Releases** carry the wheel and sdist, with a provenance attestation.
 - **Font repositories pin the tag**, which needs no registry:
-  `octalfont[build] @ git+https://github.com/OctalMesh/OctalFont@v0.1.0`
+  `octalfont[build] @ git+https://github.com/octalmesh/octalfont@v0.1.0`
 - **GitHub Packages has no Python registry**, so it is not used.
 - **PyPI is opt-in**: set the repository variable `PUBLISH_PYPI` to `true`,
   create the `pypi` environment and register a trusted publisher for the
@@ -172,7 +186,9 @@ When the tool releases a new version, bump two things in each font repository
 together: the pin in `requirements.txt` and the `@vX.Y.Z` suffix of the reusable
 workflow references (Dependabot opens a pull request for the references).
 
-## Where the fonts are distributed
+<div align="center">
+  <h2 id="where-the-fonts-are-distributed">Where the fonts are distributed</h2>
+</div>
 
 Each font release produces three things from the same build:
 
@@ -193,7 +209,9 @@ Package versions map the font version: `1.001` is `1.1.0`, `1.012` is `1.12.0`,
 `2.000` is `2.0.0`. A published npm version can never be reused, so a font
 release that failed half-way is redone with the next font version.
 
-## Commands
+<div align="center">
+  <h2 id="commands">Commands</h2>
+</div>
 
 ```sh
 octalfont release add [--bump LEVEL -m "summary"] [--empty]   # write a changeset
@@ -205,7 +223,9 @@ octalfont release notes [VERSION]                             # changelog sectio
 octalfont release previous VERSION                            # highest tag below VERSION
 ```
 
-## Troubleshooting
+<div align="center">
+  <h2 id="troubleshooting">Troubleshooting</h2>
+</div>
 
 | Symptom                                                        | Cause and fix                                                                                                         |
 |----------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
@@ -225,3 +245,7 @@ octalfont release previous VERSION                            # highest tag belo
 | The "Before merging" boxes are not ticked                      | The checks are not all green or skipped, or the PR is still a draft; see the *Releasing: Checklist* run summary       |
 | Dependabot patch PR does not merge                             | Auto-merge is not allowed in the repository, `dev` has no required checks, or a required review is missing            |
 | *PR Title* fails                                               | Rename to `type(scope): summary`; the check runs again when the title is edited                                       |
+
+<h6 align="center">
+  Small releases, verified behavior, boring rollbacks.
+</h6>

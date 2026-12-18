@@ -33,7 +33,7 @@ uv run poe build titan
 The repository pins the tool version in `requirements.txt`:
 
 ```sh
-git clone https://github.com/OctalMesh/octalfont-titan
+git clone https://github.com/octalmesh/octalfont-titan
 cd octalfont-titan
 uv venv --python 3.12
 uv pip install -r requirements.txt

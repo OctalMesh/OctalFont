@@ -4,23 +4,23 @@ Everything needed to go from an empty computer to a built font.
 
 ## 1. Install two programs
 
-| Program | Windows (PowerShell)                                  | macOS              | Linux                                             |
-|---------|-------------------------------------------------------|--------------------|---------------------------------------------------|
-| Git     | `winget install --id Git.Git -e`                      | `brew install git` | your package manager                              |
-| uv      | `winget install --id=astral-sh.uv -e`                 | `brew install uv`  | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| Program | Windows (PowerShell)                  | macOS              | Linux                                             |
+|---------|---------------------------------------|--------------------|---------------------------------------------------|
+| Git     | `winget install --id Git.Git -e`      | `brew install git` | your package manager                              |
+| uv      | `winget install --id=astral-sh.uv -e` | `brew install uv`  | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 
-Open a **new** terminal afterwards. You do not need to install Python: `uv`
+Open a new terminal afterward. You do not need to install Python: `uv`
 downloads the version named in `.python-version`.
 
-**macOS and Linux, only to build fonts:** the compiler needs the cairo library
+**macOS and Linux, only to build fonts:** the compiler needs the Cairo library
 (`brew install cairo pkg-config` or `sudo apt install libcairo2-dev pkg-config`).
 Windows needs nothing extra.
 
 ## 2. Get the project
 
 ```sh
-git clone https://github.com/OctalMesh/OctalFont
-cd OctalFont
+git clone https://github.com/octalmesh/octalfont
+cd octalfont
 uv run poe setup      # downloads the font repositories into fonts/
 uv run poe doctor     # tells you what is missing
 uv run poe check      # lint, format, types, tests
@@ -36,10 +36,10 @@ uv run poe check
 ```
 
 There is no separate "install" step: the first `uv run` does it. The project is
-installed in **editable** mode, so a change in `src/` applies to the next command.
+installed in editable mode, so a change in `src/` applies to the next command.
 
-The repository holds the **tool** (`src/`). Each folder in `fonts/` is a separate
-Git repository with one **font family**: its drawings and `font.yaml`.
+The repository holds the tool (`src/`). Each folder in `fonts/` is a separate
+Git repository with one font family: its drawings and `font.yaml`.
 
 ## 4. Commands
 
@@ -63,8 +63,8 @@ required glyphs are missing; that is expected for unfinished families.
 
 ## 5. Try your changes without a release
 
-**Inside this repository** nothing has to be done: `uv run octalfont ...` and
-all `poe` tasks already run your working copy.
+Inside this repository nothing has to be done: `uv run octalfont ...` and all
+`poe` tasks already run your working copy.
 
 **As a normal command, from any folder** (like `npm link`):
 
@@ -76,11 +76,11 @@ uv run poe dev-uninstall
 
 If `octalfont` is not found, run `uv tool update-shell` and open a new terminal.
 
-**In a separately cloned font repository** that sits next to `OctalFont/`:
+In a separately cloned font repository that sits next to `octalfont/`:
 
 ```sh
 uv venv --python 3.12
-uv pip install -e "../OctalFont[build,assets]"
+uv pip install -e "../octalfont[build,assets]"
 uv run octalfont build
 ```
 
