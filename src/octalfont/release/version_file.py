@@ -8,8 +8,8 @@ from pathlib import Path
 from ..errors import ReleaseError
 from .config import ReleaseConfig
 
-# first `version = "..."` inside the [project] table
-_TOML = re.compile(r'(?ms)(^\[project\]\s*$.*?^version\s*=\s*")([^"]+)(")')
+# first `version = "..."` inside the [project] table; never reads on into the next table
+_TOML = re.compile(r'(?ms)(^\[project\][ \t\r]*$(?:(?!^\[).)*?^version\s*=\s*")([^"]+)(")')
 _YAML = re.compile(r'(?m)(^version:\s*["\']?)([^"\'\s#]+)(["\']?)')
 
 
@@ -67,10 +67,11 @@ class VersionFile:
         Args:
             version: New version.
         """
-        text = self.path.read_text(encoding="utf-8")
+        # Bytes, so CRLF files keep their line endings
+        text = self.path.read_bytes().decode("utf-8")
         new, count = self.pattern.subn(lambda m: m.group(1) + version + m.group(3), text, count=1)
 
         if count != 1:
             raise ReleaseError(f"no version found in {self.name}")
 
-        self.path.write_text(new, encoding="utf-8", newline="")
+        self.path.write_bytes(new.encode("utf-8"))
