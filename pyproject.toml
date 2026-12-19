@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "octalfont"
-version = "0.3.0"
+version = "0.4.0"
 description = "Shared build tooling for the Octal font families"
 readme = "README.md"
 license = "MIT"
@@ -32,10 +32,10 @@ lint = ["ruff~=0.17.7", "ty~=1.4", "poethepoet>=0.30"]
 octalfont = "octalfont.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/OctalMesh/OctalFont"
-Repository = "https://github.com/OctalMesh/OctalFont"
-Issues = "https://github.com/OctalMesh/OctalFont/issues"
-Changelog = "https://github.com/OctalMesh/OctalFont/blob/release/CHANGELOG.md"
+Homepage = "https://github.com/octalmesh/octalfont"
+Repository = "https://github.com/octalmesh/octalfont"
+Issues = "https://github.com/octalmesh/octalfont/issues"
+Changelog = "https://github.com/octalmesh/octalfont/blob/release/CHANGELOG.md"
 
 [dependency-groups]
 dev = ["octalfont[assets,lint,test]"]

@@ -33,27 +33,28 @@ class CheckReport:
         return any(f.level is Level.FAIL for f in self.findings)
 
 
-def _default_ufo(cfg: FontConfig, rebuild: bool) -> ufoLib2.Font:
+def _default_ufo(cfg: FontConfig, cached: bool) -> ufoLib2.Font:
     master = next((m for m in cfg.masters if m.weight == gf.REGULAR_WEIGHT), cfg.masters[0])
     path = ufo_path(cfg, master.style)
 
-    if rebuild or not path.exists():
-        return SourceBuilder(cfg).build().masters[master.style].ufo
+    if cached and path.exists():
+        return ufoLib2.Font.open(path)
 
-    return ufoLib2.Font.open(path)
+    # Built in memory: nothing is written, but the SVGs are always what is checked
+    return SourceBuilder(cfg).build_masters()[master.style].ufo
 
 
-def run_checks(cfg: FontConfig, rebuild: bool = False) -> CheckReport:
+def run_checks(cfg: FontConfig, cached: bool = False) -> CheckReport:
     """Check the default master of a family.
 
     Args:
         cfg: Family configuration.
-        rebuild: Regenerate the sources first instead of reading the UFO.
+        cached: Read the UFO on disk instead of rebuilding it from the SVGs in memory.
 
     Returns:
         The findings and missing glyphs.
     """
-    context = CheckContext(cfg, _default_ufo(cfg, rebuild))
+    context = CheckContext(cfg, _default_ufo(cfg, cached))
     coverage = CoverageCheck()
     findings = [f for check in (LegalCheck(), MetricsCheck(), coverage) for f in check.run(context)]
 

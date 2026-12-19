@@ -1,5 +1,23 @@
 <!--suppress HtmlDeprecatedAttribute -->
-<h1 align="center">Contributing to OctalFont</h1>
+<h1 align="center">Contributing</h1>
+
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+    ·
+    <a rel="noopener noreferrer" href="SECURITY.md">Security Policy</a>
+    ·
+    <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
+    ·
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
+  </h6>
+</div>
 
 Thank you for your interest in **OctalFont**.
 
@@ -18,13 +36,13 @@ Please be respectful, constructive, and professional in all interactions.
 With [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
 
 ```sh
-git clone https://github.com/OctalMesh/OctalFont
-cd OctalFont
+git clone https://github.com/octalmesh/octalfont
+cd octalfont
 uv run poe setup      # download the font repositories
 uv run poe check      # lint, format, types, tests
 ```
 
-The [Development Guide](docs/development.md) covers building fonts, testing an
+The [Development Guide](development.md) covers building fonts, testing an
 unreleased CLI and working with the font submodules.
 
 ## How to Contribute
@@ -84,7 +102,7 @@ Please ensure that:
   autofixes style
 - A **changeset** is included: run `uv run octalfont release add` (or
   `uv run octalfont release add --empty` for docs, CI and test-only changes).
-  Do not edit versions or `CHANGELOG.md` by hand, see
+  Do not edit versions or `../CHANGELOG.md` by hand, see
   [RELEASING.md](RELEASING.md)
 - The pull request title follows `type(scope): summary`, for example
   `fix(build): keep the glyph order stable` (types: `feat`, `fix`, `docs`,
@@ -117,7 +135,7 @@ consistency.
 - Font files are licensed under the SIL Open Font License (OFL), in each font
   repository
 - Source code, scripts, and tooling in this repository are licensed under the
-  [MIT License](LICENSE.md)
+  [MIT License](../LICENSE.md)
 
 By contributing, you agree that your contribution will be licensed under the
 same license applicable to the part of the project you are contributing to.

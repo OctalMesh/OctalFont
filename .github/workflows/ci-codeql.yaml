@@ -39,7 +39,7 @@ jobs:
         id: "belay"
         # Scheduled runs: always execute regardless of skip tags
         if: github.event_name != 'schedule'
-        uses: OctalMesh/belay-action@v1
+        uses: octalmesh/belay-action@v1
         with:
           signal_tags: "[ci-skip],[ql-skip]"
 

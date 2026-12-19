@@ -1,11 +1,11 @@
 [submodule "fonts/titan"]
 	path = fonts/titan
-	url = https://github.com/OctalMesh/octalfont-titan.git
+	url  = https://github.com/octalmesh/octalfont-titan.git
 
 [submodule "fonts/cuprum"]
 	path = fonts/cuprum
-	url = https://github.com/OctalMesh/octalfont-cuprum.git
+	url  = https://github.com/octalmesh/octalfont-cuprum.git
 
 [submodule "fonts/mercury"]
 	path = fonts/mercury
-	url = https://github.com/OctalMesh/octalfont-mercury.git
+	url  = https://github.com/octalmesh/octalfont-mercury.git

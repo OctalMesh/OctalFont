@@ -97,3 +97,19 @@ class GlyphSets:
             The nice name, or ``uniXXXX`` when no set lists the character.
         """
         return self._name_map(glyphsets).get(codepoint) or f"uni{codepoint:04X}"
+
+    def unencoded(self, glyphset: str) -> list[str]:
+        """List the glyphs of a set that have no code point.
+
+        These are alternates and special glyphs such as ``.notdef`` or
+        ``periodcentered.loclCAT``; ``.nam`` files cannot express them.
+
+        Args:
+            glyphset: Set name, e.g. ``GF_Latin_Core``.
+
+        Returns:
+            Glyph names in file order.
+        """
+        names = (line.strip() for line in self._read(glyphset, ".names.txt").splitlines())
+
+        return [n for n in names if n and not n.startswith("#") and glyph_info(n).unicode is None]

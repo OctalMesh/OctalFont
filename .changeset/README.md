@@ -3,7 +3,7 @@
 Every change that should reach users of the tool is described by a
 **changeset**: a small Markdown file in this directory. The release automation
 collects them, picks the highest bump level, writes `CHANGELOG.md` and opens the
-release pull request. See [RELEASING.md](../RELEASING.md) for the whole flow.
+release pull request. See [RELEASING.md](../docs/RELEASING.md) for the whole flow.
 
 ## Add one
 

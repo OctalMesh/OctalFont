@@ -38,7 +38,9 @@ class LegalCheck(Check):
         else:
             text = license_path.read_text(encoding="utf-8")
 
-            if text.splitlines()[0].strip() != cfg.copyright:
+            first_line = next(iter(text.splitlines()), "").strip()
+
+            if first_line != cfg.copyright:
                 problems.append(f"{LICENSE_FILE} line 1 must equal the copyright string:\n    {cfg.copyright}")
 
             if "Reserved Font Name" in text.split("PREAMBLE", 1)[0]:

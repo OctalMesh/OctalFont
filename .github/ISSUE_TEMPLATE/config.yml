@@ -1,17 +1,18 @@
 blank_issues_enabled: false
+
 contact_links:
-  - name: Issue with design
-    url: https://github.com/OctalMesh/OctalDesign/issues/new/choose
-    about: Please open issues relating to design in OctalMesh/OctalDesign
+  - name:  "Issue with design"
+    about: "Please open issues relating to design in 'octalmesh/octaldesign'"
+    url:   "https://github.com/octalmesh/octaldesign/issues/new/choose"
 
-  - name: Issue with website
-    url: https://github.com/OctalMesh/OctalWeb/issues/new/choose
-    about: Please open issues relating to the website in OctalMesh/OctalWeb
+  - name:  "Issue with website"
+    about: "Please open issues relating to the website in 'octalmesh/octalweb'"
+    url:   "https://github.com/octalmesh/octalweb/issues/new/choose"
 
-  - name: 🌐 Website
-    url: https://octalmesh.com/
-    about: Check out our website
+  - name:  "🌐 Website"
+    about: "Check out our website"
+    url:   "https://octalmesh.com/"
 
-  - name: 📣 Socials
-    url: https://socials.octalmesh.com/
-    about: Join us on social media
+  - name:  "📣 Socials"
+    about: "Join us on social media"
+    url:   "https://links.octalmesh.com/"

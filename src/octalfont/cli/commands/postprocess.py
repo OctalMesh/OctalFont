@@ -15,7 +15,7 @@ class PostprocessCommand(ProjectCommand):
     """Finish fonts built by other means."""
 
     name = "postprocess"
-    help = "add meta table to built fonts"
+    help = "add meta table to built fonts (TTF, OTF, WOFF2)"
 
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         """Declare the font files."""

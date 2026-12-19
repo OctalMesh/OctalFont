@@ -1,6 +1,22 @@
 <!--suppress HtmlDeprecatedAttribute -->
 <h1 align="center">Підтримка</h1>
 
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Угода учасників - Кодекс поведінки</a>
+    ·
+    <a rel="noopener noreferrer" href="CONTRIBUTING.md">Внесок</a>
+    ·
+    <a rel="noopener noreferrer" href="SECURITY.md">Політика безпеки</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
+  </h6>
+</div>
+
 ## Яка підтримка надається
 
 Ми надаємо найкращу підтримку, орієнтовану на спільноту, для:
@@ -32,7 +48,7 @@
   Використовуйте GitHub Discussions
 
 - **Питання безпеки**<br />
-  Дотримуйтесь `SECURITY.md`<br />
+  Дотримуйтесь `../SECURITY.md`<br />
   **Не повідомляйте про вразливості публічно**
 
 ## Перед створенням issue

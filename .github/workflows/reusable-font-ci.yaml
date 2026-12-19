@@ -47,7 +47,7 @@ jobs:
     steps:
       - name: "Run: Check skip tags"
         id: "belay"
-        uses: OctalMesh/belay-action@v1
+        uses: octalmesh/belay-action@v1
         with:
           signal_tags: "[ci-skip],[build-skip]"
 

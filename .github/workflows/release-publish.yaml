@@ -7,7 +7,7 @@
 # sdist to the Release.                                                        #
 #                                                                              #
 # Font repositories install the tool straight from the tag:                    #
-#   octalfont[build] @ git+https://github.com/OctalMesh/OctalFont@vX.Y.Z       #
+#   octalfont[build] @ git+https://github.com/octalmesh/octalfont@vX.Y.Z       #
 # GitHub Packages has no Python registry, so GitHub Releases is the            #
 # distribution point. Publishing to PyPI is opt-in: set the repository         #
 # variable PUBLISH_PYPI=true and enable trusted publishing for the project     #

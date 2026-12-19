@@ -1,5 +1,21 @@
 <!--suppress HtmlDeprecatedAttribute -->
-<h1 align="center">Внесок в OctalFont</h1>
+<h1 align="center">Внесок</h1>
+
+<div align="center">
+  <h6>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
+    ·
+    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Угода учасників - Кодекс поведінки</a>
+    ·
+    <a rel="noopener noreferrer" href="SECURITY.md">Політика безпеки</a>
+    ·
+    <a rel="noopener noreferrer" href="SUPPORT.md">Підтримка</a>
+    ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
+  </h6>
+</div>
 
 Дякуємо за ваш інтерес до **OctalFont**.
 
@@ -10,7 +26,7 @@ OctalFont - це курований шрифтовий проєкт. Ключо�
 
 ## Кодекс поведінки
 
-Усі учасники мають дотримуватися [Кодексу поведінки](CODE_OF_CONDUCT.md).<br />
+Усі учасники мають дотримуватися [Кодексу поведінки](../CODE_OF_CONDUCT.md).<br />
 Будь ласка, залишайтеся ввічливими, конструктивними та професійними у всіх
 взаємодіях.
 
@@ -19,8 +35,8 @@ OctalFont - це курований шрифтовий проєкт. Ключо�
 Потрібні лише [Git](https://git-scm.com) та [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-git clone https://github.com/OctalMesh/OctalFont
-cd OctalFont
+git clone https://github.com/octalmesh/octalfont
+cd octalfont
 uv run poe setup      # завантажити репозиторії шрифтів
 uv run poe check      # лінт, формат, типи, тести
 ```
@@ -34,7 +50,7 @@ uv run poe check      # лінт, формат, типи, тести
 | `uv run poe dev-install` | встановити свою версію CLI як команду `octalfont` |
 | `uv run poe dev-uninstall` | прибрати її |
 
-Докладно (англійською): [Development Guide](docs/development.md).
+Докладно (англійською): [Development Guide](../development.md).
 
 ## Як зробити внесок
 
@@ -94,7 +110,7 @@ Pull request’и, що стосуються коду (скрипти збірк
   виправляє стиль автоматично
 - Додано **changeset**: виконайте `uv run octalfont release add` (або
   `uv run octalfont release add --empty` для документації, CI та змін лише в
-  тестах). Не редагуйте версії чи `CHANGELOG.md` вручну, див.
+  тестах). Не редагуйте версії чи `../../CHANGELOG.md` вручну, див.
   [RELEASING.md](RELEASING.md)
 - Назва pull request’а має формат `type(scope): summary`, наприклад
   `fix(build): keep the glyph order stable` (типи: `feat`, `fix`, `docs`,
@@ -127,7 +143,7 @@ Pull request’и, що стосуються коду (скрипти збірк
 - Файли шрифту ліцензовані за SIL Open Font License (OFL) у відповідному
   шрифтовому репозиторії
 - Вихідний код, скрипти та інструменти цього репозиторію ліцензовані за
-  [MIT License](LICENSE.md)
+  [MIT License](../../LICENSE.md)
 
 Надсилаючи внесок, ви погоджуєтеся, що ваш вклад буде ліцензований відповідно
 до ліцензії тієї частини проєкту, до якої ви робите внесок.

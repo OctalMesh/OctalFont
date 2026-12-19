@@ -113,7 +113,7 @@ class MarkPlacer:
 
             defaults = self.cfg.marks.get(mark, {})
             override = overrides.get(mark, {})
-            side = Side(defaults.get("side") or Side.of(codepoint))
+            side = Side(override.get("side") or defaults.get("side") or Side.of(codepoint))
             mark_width = mark_box[2] - mark_box[0]
             anchor_x = {
                 "left": box[0] + mark_width / 2,

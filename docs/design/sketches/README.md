@@ -57,7 +57,7 @@ the appropriate UFO master under `sources/ufo/` (see
 
 - [Index](../../README.md)
 - [Licensing](../../licensing.md)
-- [Releasing](../../../RELEASING.md)
+- [Releasing](../../RELEASING.md)
 
 ## Design
 

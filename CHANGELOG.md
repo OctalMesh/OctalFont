@@ -1,5 +1,38 @@
 # octalfont
 
+## 0.4.0
+
+### Minor Changes
+
+- 0e85497: `octalfont check` now rebuilds the masters from the SVGs in memory instead of
+  trusting a possibly stale UFO on disk. `--cached` restores the old behaviour;
+  `--rebuild` is accepted and ignored.
+
+- d52f8a7: `composites.yaml` overrides accept `side: above|below` per glyph and mark. Titan
+  uses it so the Latvian `gcommaaccent` no longer hangs its comma below the
+  descender.
+
+### Patch Changes
+
+- b132cc8: `octalfont build` now adds the `meta` table to every built TTF, OTF and WOFF2
+  (it used to touch only TTF), reports the count per format and fails clearly when
+  gftools produced nothing. `postprocess` accepts OTF and WOFF2.
+
+- bffd146: `octalfont check` warns about glyphs of a glyph set that have no code point
+  (`.notdef`, `caroncomb.alt`, locl alternates) and are not drawn.
+
+- d489ff6: Command errors no longer print tracebacks: a failing gftools run and a missing
+  file are reported cleanly, and exit codes now tell causes apart (2 project or
+  config, 3 missing tool, 4 failed build).
+
+- b669440: Release tooling: changesets ignore blank front matter lines and keep the
+  strongest bump of repeated lines, `release add` fails instead of overwriting
+  after 50 name collisions, the `[project]` version regex no longer reads into
+  other tables, and CRLF files keep their line endings.
+
+- 419e631: The SVG reader skips shapes hidden with `fill="none"`, `display="none"` or
+  `visibility="hidden"` and honours a `viewBox` that does not start at 0 0.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -45,7 +45,7 @@ are computed from the tallest and deepest glyph of the whole family.
 
 - [Index](../README.md)
 - [Licensing](../licensing.md)
-- [Releasing](../../RELEASING.md)
+- [Releasing](../RELEASING.md)
 
 ## Design
 

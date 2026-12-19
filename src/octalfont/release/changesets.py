@@ -97,8 +97,9 @@ class ChangesetStore:
         front, body = match.group(1).strip(), match.group(2).strip()
         bump = NO_BUMP
 
-        for line in front.splitlines():
-            bump = self._parse_line(path.name, line)
+        for line in filter(str.strip, front.splitlines()):
+            # Repeated lines for the package keep the strongest bump instead of the last one
+            bump = max(bump, self._parse_line(path.name, line), key=_RANK.__getitem__)
 
         if bump != NO_BUMP and not body:
             raise ReleaseError(f"{path.name}: the summary is empty")
@@ -161,6 +162,8 @@ class ChangesetStore:
 
             if name:
                 raise ReleaseError(f"{path.relative_to(self.root)} already exists")
+        else:
+            raise ReleaseError(f"could not find a free changeset name in {_NAME_ATTEMPTS} attempts; pass --name")
 
         front = "" if bump is None else f'"{self.cfg.name}": {bump}\n'
         body = "" if bump is None else f"\n{summary.strip()}\n"

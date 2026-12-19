@@ -18,7 +18,7 @@ class CompositeConfig:
         stack_gap: Space between stacked marks.
         auto: Derive composites from Unicode decompositions.
         marks: Per-mark defaults (``gap``, ``side``, ``anchor_x``).
-        overrides: Per resulting glyph and mark (``dx``, ``dy``, ``gap``).
+        overrides: Per resulting glyph and mark (``dx``, ``dy``, ``gap``, ``side``).
         anchors: Explicit ``top`` / ``bottom`` anchors of base glyphs.
         exclude: Glyphs that are never built automatically.
         glyphs: Manual recipes with ``base`` and ``marks``.
@@ -28,7 +28,7 @@ class CompositeConfig:
     stack_gap: float = 20
     auto: bool = True
     marks: dict[str, dict[str, Any]] = field(default_factory=dict)
-    overrides: dict[str, dict[str, dict[str, float]]] = field(default_factory=dict)
+    overrides: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
     anchors: dict[str, dict[str, list[float]]] = field(default_factory=dict)
     exclude: set[str] = field(default_factory=set)
     glyphs: dict[str, dict[str, Any]] = field(default_factory=dict)
