@@ -91,7 +91,7 @@ def convert(text: str, source: Path, root: Path, repo: str, branch: str, pages: 
         pages: Map of repository-relative Markdown paths to wiki page names.
 
     Returns:
-        Markdown for the wiki page.
+        Markdown for the wiki page, ending with a note that it is generated.
     """
 
     def markdown(match: re.Match[str]) -> str:
@@ -101,7 +101,12 @@ def convert(text: str, source: Path, root: Path, repo: str, branch: str, pages: 
         return f'{match.group(1)}="{rewrite_target(match.group(2), source, root, repo, branch, pages)}"'
 
     text = HTML_ATTRIBUTE.sub(html, MARKDOWN_LINK.sub(markdown, text))
-    return text
+    origin = f"https://github.com/{repo}/blob/{branch}/{source.as_posix()}"
+    note = (
+        f"_Generated from [`{source.as_posix()}`]({origin}). Edit that file; changes made in the wiki are overwritten._"
+    )
+
+    return f"{text.rstrip()}\n\n---\n\n{note}\n"
 
 
 def sidebar(pages: dict[Path, str]) -> str:
