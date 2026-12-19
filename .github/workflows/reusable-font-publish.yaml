@@ -7,7 +7,7 @@
 # attests the archive and attaches it to the Release:                          #
 #                                                                              #
 #   <Family>-vX.Y.Z.zip                                                        #
-#     fonts/ttf, fonts/variable   built binaries                               #
+#     fonts/                      all built formats (ttf, otf, webfonts)       #
 #     OFL.txt, AUTHORS.txt, CONTRIBUTORS.txt, README.md                        #
 #                                                                              #
 # The same fonts are also packaged for npm (`octalfont npm`): WOFF2 files by   #
