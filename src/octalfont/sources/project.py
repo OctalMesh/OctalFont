@@ -67,16 +67,26 @@ class SourceBuilder:
         self.cfg = cfg
         self.composites = CompositeConfig.load(cfg.sources / cfg.composites_file)
 
+    def build_masters(self) -> dict[str, MasterResult]:
+        """Build every master in memory, with family-wide metrics, writing nothing.
+
+        Returns:
+            The built masters by style name.
+        """
+        builder = MasterBuilder(self.cfg, self.composites)
+        masters = {m.style: builder.build(m) for m in self.cfg.masters}
+
+        self._set_win_metrics([result.ufo for result in masters.values()])
+
+        return masters
+
     def build(self) -> SourcesResult:
         """Build every master and write all generated files.
 
         Returns:
             The masters and the written paths.
         """
-        builder = MasterBuilder(self.cfg, self.composites)
-        masters = {m.style: builder.build(m) for m in self.cfg.masters}
-
-        self._set_win_metrics([result.ufo for result in masters.values()])
+        masters = self.build_masters()
 
         for style, result in masters.items():
             self._save(result.ufo, ufo_path(self.cfg, style))
