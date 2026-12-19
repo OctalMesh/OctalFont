@@ -1,8 +1,13 @@
 """SVG glyph outline reader.
 
 Supports ``path``, ``rect``, ``polygon``, ``polyline``, ``circle`` and
-``ellipse`` elements, nested ``<g>``, and the ``transform`` attribute
-(``translate``, ``rotate``, ``scale``, ``matrix``, ``skewX/Y``).
+``ellipse`` elements, nested ``<g>``, the ``transform`` attribute
+(``translate``, ``rotate``, ``scale``, ``matrix``, ``skewX/Y``) and a
+``viewBox`` with a non-zero origin.
+
+Shapes hidden with a ``fill="none"`` / ``display="none"`` attribute (or the same
+declarations in ``style``) are skipped, together with their children; CSS in a
+``<style>`` block is NOT evaluated.
 """
 
 from __future__ import annotations
@@ -30,6 +35,21 @@ _VIEWBOX_FIELDS = 4
 _MIN_POINT_NUMBERS = 4
 _DEFAULT_WIDTH = 1000.0
 _SKIP_TAGS = {"defs", "style", "title", "desc", "metadata", "clipPath", "mask"}
+
+
+def _declared(el: ElementTree.Element, prop: str) -> str | None:
+    """Read a presentation property from an attribute or from ``style``."""
+    for declaration in (el.get("style") or "").split(";"):
+        key, _, value = declaration.partition(":")
+
+        if key.strip() == prop:
+            return value.strip()
+
+    return el.get(prop)
+
+
+def _hidden(el: ElementTree.Element) -> bool:
+    return _declared(el, "display") == "none" or _declared(el, "visibility") == "hidden"
 
 
 def _nums(text: str) -> list[float]:
@@ -174,14 +194,17 @@ def draw_svg(path: Path, pen, transform: Transform) -> float:
         else float(str(root.get("width", _DEFAULT_WIDTH)).rstrip("px"))
     )
 
-    def walk(el: ElementTree.Element, t: Transform) -> None:
+    def walk(el: ElementTree.Element, t: Transform, filled: bool = True) -> None:
         tag = el.tag.replace(SVG_NS, "")
 
-        if tag in _SKIP_TAGS:
+        if tag in _SKIP_TAGS or _hidden(el):
             return
 
+        fill = _declared(el, "fill")
+        filled = filled if fill is None else fill != "none"
+
         t = t.transform(parse_transform(el.get("transform"))) if el.get("transform") else t
-        d = _shape_path(tag, el)
+        d = _shape_path(tag, el) if filled else None
 
         if d:
             rec = RecordingPen()
@@ -190,8 +213,10 @@ def draw_svg(path: Path, pen, transform: Transform) -> float:
             _normalise(rec).replay(pen)
 
         for child in el:
-            walk(child, t)
+            walk(child, t, filled)
 
-    walk(root, transform)
+    # A viewBox starting away from (0, 0) shifts the drawing
+    origin = [float(n) for n in vb.split()] if vb and len(vb.split()) == _VIEWBOX_FIELDS else [0.0, 0.0]
+    walk(root, transform.translate(-origin[0], -origin[1]))
 
     return width
