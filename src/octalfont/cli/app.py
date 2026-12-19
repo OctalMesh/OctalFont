@@ -11,7 +11,7 @@ from ..errors import OctalFontError
 from ..ui import create_reporter
 from .commands import COMMANDS
 
-_USAGE_ERROR = 2
+_ERROR = 2
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -56,4 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         return args.command.run(args, ui)
     except OctalFontError as exc:
         ui.error(str(exc))
-        return _USAGE_ERROR
+        return exc.exit_code
+    except FileNotFoundError as exc:
+        ui.error(str(exc))
+        return _ERROR
